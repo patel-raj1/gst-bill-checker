@@ -1,0 +1,25 @@
+{
+ "supplier_name": "Invented Paints",
+ "supplier_gstin": "24OGJVX5654C1ZH",
+ "buyer_gstin": "24BZVUG3703F1Z6",
+ "place_of_supply": "24",
+ "bill_number": "5699",
+ "bill_date": "2026-06-23",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "12",
+   "rate": "1732.3",
+   "discount": null,
+   "taxable": "20787.60",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "20787.60",
+ "cgst": "1870.88",
+ "sgst": "1870.88",
+ "igst": null,
+ "round_off": "-0.36",
+ "total": "24529.00"
+}

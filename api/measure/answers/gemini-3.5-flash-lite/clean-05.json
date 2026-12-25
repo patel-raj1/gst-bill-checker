@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Practice Plastics",
+ "supplier_gstin": "24BJJUA8362P1ZI",
+ "buyer_gstin": "24IHIDY9365T1ZF",
+ "place_of_supply": "24",
+ "bill_number": "GST232",
+ "bill_date": "2026-10-24",
+ "lines": [
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "144.000",
+   "rate": "534.7400",
+   "discount": null,
+   "taxable": "77002.56",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "2.000",
+   "rate": "2166.0400",
+   "discount": "110.00",
+   "taxable": "4222.08",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "12.000",
+   "rate": "1445.9100",
+   "discount": "25.00",
+   "taxable": "17325.92",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "25.000",
+   "rate": "2233.1100",
+   "discount": null,
+   "taxable": "55827.75",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "60.000",
+   "rate": "2230.2600",
+   "discount": null,
+   "taxable": "133815.60",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "288193.91",
+ "cgst": "22308.65",
+ "sgst": "22308.65",
+ "igst": null,
+ "round_off": "-0.21",
+ "total": "332811.00",
+ "unread": {}
+}

@@ -1,0 +1,37 @@
+{
+ "supplier_name": "Mock Stationers",
+ "supplier_gstin": "08ZSDES3041V1ZX",
+ "buyer_gstin": "24EQMOA3619Q1ZI",
+ "place_of_supply": "24",
+ "bill_number": "A/4905/26-27",
+ "bill_date": "2026-07-03",
+ "lines": [
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "3.000",
+   "rate": "2205.1100",
+   "discount": "110.00",
+   "taxable": "6505.33",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "1.000",
+   "rate": "2217.0000",
+   "discount": null,
+   "taxable": "2217.00",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "8722.33",
+ "cgst": null,
+ "sgst": null,
+ "igst": "1281.81",
+ "round_off": null,
+ "total": "10004.14",
+ "unread": {}
+}

@@ -1,0 +1,37 @@
+{
+ "supplier_name": "Mock Grocers",
+ "supplier_gstin": "24CZKBS2453Y1ZZ",
+ "buyer_gstin": "24PVMWU9888X1ZS",
+ "place_of_supply": "24",
+ "bill_number": "A/5759/26-27",
+ "bill_date": "2026-05-15",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "2.000",
+   "rate": "1276.5800",
+   "discount": null,
+   "taxable": "2643.16",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "25.000",
+   "rate": "1406.1700",
+   "discount": null,
+   "taxable": "35154.25",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "37707.41",
+ "cgst": "1108.64",
+ "sgst": "1108.64",
+ "igst": null,
+ "round_off": "0.31",
+ "total": "39925.00",
+ "unread": {}
+}

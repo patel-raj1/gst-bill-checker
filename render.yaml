@@ -1,0 +1,20 @@
+# Render reads this file from the top of the repository.
+services:
+  - type: web
+    name: gst-bill-checker-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL # from Neon
+        sync: false
+      - key: GEMINI_API_KEY # free key from Google AI Studio
+        sync: false
+      - key: WEB_ORIGIN # the Vercel address, without a slash at the end
+        sync: false

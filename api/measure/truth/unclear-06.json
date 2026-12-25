@@ -1,0 +1,25 @@
+{
+ "supplier_name": "Specimen Stationers",
+ "supplier_gstin": "24HUULH7569Q1ZH",
+ "buyer_gstin": "24QFEUH1688G1ZU",
+ "place_of_supply": "24",
+ "bill_number": "GST7227",
+ "bill_date": "2026-07-29",
+ "lines": [
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "25",
+   "rate": "1620.06",
+   "discount": "25",
+   "taxable": "40476.50",
+   "tax_rate": "5"
+  }
+ ],
+ "taxable": "40476.50",
+ "cgst": "1011.91",
+ "sgst": "1011.91",
+ "igst": null,
+ "round_off": "-0.32",
+ "total": "42500.00"
+}

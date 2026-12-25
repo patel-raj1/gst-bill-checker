@@ -1,0 +1,70 @@
+{
+ "supplier_name": "Trial Stationers",
+ "supplier_gstin": "24CCNGZ1165Y1ZR",
+ "buyer_gstin": "24PDZXS5030P1ZU",
+ "place_of_supply": "24",
+ "bill_number": "2509",
+ "bill_date": "2026-06-01",
+ "lines": [
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "12",
+   "rate": "892.93",
+   "discount": null,
+   "taxable": "10715.16",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "1",
+   "rate": "1662.19",
+   "discount": null,
+   "taxable": "1662.19",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "1",
+   "rate": "1498.17",
+   "discount": "25",
+   "taxable": "1473.17",
+   "tax_rate": "5"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60",
+   "rate": "400.2",
+   "discount": "25",
+   "taxable": "23987.00",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "2",
+   "rate": "1807.05",
+   "discount": "110",
+   "taxable": "3504.10",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "25",
+   "rate": "1722.84",
+   "discount": "25",
+   "taxable": "43046.00",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "84387.62",
+ "cgst": "6802.64",
+ "sgst": "6802.64",
+ "igst": null,
+ "round_off": "0.10",
+ "total": "97993.00"
+}

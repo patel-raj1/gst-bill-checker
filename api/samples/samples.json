@@ -1,0 +1,548 @@
+[
+ {
+  "name": "textiles",
+  "data": {
+   "supplier_name": "Shree Demo Textiles",
+   "supplier_gstin": "24ABCDE1234F1Z6",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "ST/26-27/118",
+   "bill_date": "2026-12-02",
+   "lines": [
+    {
+     "description": "Cotton shirting 58 in",
+     "hsn": "5208",
+     "quantity": "120",
+     "rate": "145.00",
+     "discount": null,
+     "taxable": "17400.00",
+     "tax_rate": "5",
+     "unread": {}
+    },
+    {
+     "description": "Poly-cotton lining",
+     "hsn": "5513",
+     "quantity": "80",
+     "rate": "62.50",
+     "discount": null,
+     "taxable": "5000.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "22400.00",
+   "cgst": "560.00",
+   "sgst": "560.00",
+   "igst": null,
+   "round_off": null,
+   "total": "23520.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "hardware",
+  "data": {
+   "supplier_name": "Sample Hardware Mart",
+   "supplier_gstin": "24FGHIJ5678K1Z7",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "SHM-0457",
+   "bill_date": "2026-12-04",
+   "lines": [
+    {
+     "description": "Door hinge, steel 4 in",
+     "hsn": "8302",
+     "quantity": "60",
+     "rate": "38.00",
+     "discount": null,
+     "taxable": "2280.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Wood screws, box of 100",
+     "hsn": "7318",
+     "quantity": "25",
+     "rate": "95.00",
+     "discount": "75",
+     "taxable": "2300.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Hand drill bit set",
+     "hsn": "8207",
+     "quantity": "4",
+     "rate": "640.00",
+     "discount": null,
+     "taxable": "2560.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "7140.00",
+   "cgst": "642.60",
+   "sgst": "642.60",
+   "igst": null,
+   "round_off": "-0.20",
+   "total": "8425.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "office",
+  "data": {
+   "supplier_name": "Example Office Supplies",
+   "supplier_gstin": "27KLMNO2468P1Z1",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "EOS/2212",
+   "bill_date": "2026-12-07",
+   "lines": [
+    {
+     "description": "Printer paper A4, ream",
+     "hsn": "4802",
+     "quantity": "40",
+     "rate": "265.00",
+     "discount": null,
+     "taxable": "10600.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Steel stapler",
+     "hsn": "8305",
+     "quantity": "12",
+     "rate": "185.00",
+     "discount": null,
+     "taxable": "2220.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "12820.00",
+   "cgst": null,
+   "sgst": null,
+   "igst": "2307.60",
+   "round_off": "0.40",
+   "total": "15128.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "foods",
+  "data": {
+   "supplier_name": "Test Kitchen Foods",
+   "supplier_gstin": "24UVWXY1357Z1ZV",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "TK-901",
+   "bill_date": "2026-12-09",
+   "lines": [
+    {
+     "description": "Roasted peanuts, 1 kg",
+     "hsn": "2008",
+     "quantity": "50",
+     "rate": "168.00",
+     "discount": null,
+     "taxable": "8400.00",
+     "tax_rate": "5",
+     "unread": {}
+    },
+    {
+     "description": "Mango pickle, 500 g",
+     "hsn": "2001",
+     "quantity": "36",
+     "rate": "110.00",
+     "discount": "160",
+     "taxable": "3800.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "12200.00",
+   "cgst": "305.00",
+   "sgst": "305.00",
+   "igst": null,
+   "round_off": null,
+   "total": "12810.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "electricals",
+  "data": {
+   "supplier_name": "Dummy Electricals",
+   "supplier_gstin": "08BCDEF9753G1Z3",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "DE-26-3391",
+   "bill_date": "2026-12-11",
+   "lines": [
+    {
+     "description": "LED bulb 9 W",
+     "hsn": "8539",
+     "quantity": "100",
+     "rate": "72.00",
+     "discount": null,
+     "taxable": "7200.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Copper wire 1.5 sq mm, roll",
+     "hsn": "8544",
+     "quantity": "6",
+     "rate": "1480.00",
+     "discount": null,
+     "taxable": "8880.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "16080.00",
+   "cgst": null,
+   "sgst": null,
+   "igst": "2894.40",
+   "round_off": "-0.40",
+   "total": "18974.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "wrong-total",
+  "data": {
+   "supplier_name": "Sample Hardware Mart",
+   "supplier_gstin": "24FGHIJ5678K1Z7",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "SHM-0461",
+   "bill_date": "2026-12-12",
+   "lines": [
+    {
+     "description": "Paint brush 3 in",
+     "hsn": "9603",
+     "quantity": "50",
+     "rate": "84.00",
+     "discount": null,
+     "taxable": "4200.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Wall filler 5 kg",
+     "hsn": "3214",
+     "quantity": "10",
+     "rate": "310.00",
+     "discount": null,
+     "taxable": "3100.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "7300.00",
+   "cgst": "657.00",
+   "sgst": "657.00",
+   "igst": null,
+   "round_off": null,
+   "total": "9064.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "wrong-gst-number",
+  "data": {
+   "supplier_name": "Test Kitchen Foods",
+   "supplier_gstin": "24UVWXY1317Z1ZV",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "TK-917",
+   "bill_date": "2026-12-14",
+   "lines": [
+    {
+     "description": "Khakhra, assorted 200 g",
+     "hsn": "1905",
+     "quantity": "90",
+     "rate": "54.00",
+     "discount": null,
+     "taxable": "4860.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "4860.00",
+   "cgst": "121.50",
+   "sgst": "121.50",
+   "igst": null,
+   "round_off": null,
+   "total": "5103.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "wrong-kind-of-tax",
+  "data": {
+   "supplier_name": "Example Office Supplies",
+   "supplier_gstin": "27KLMNO2468P1Z1",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "EOS/2240",
+   "bill_date": "2026-12-15",
+   "lines": [
+    {
+     "description": "Desk lamp",
+     "hsn": "9405",
+     "quantity": "8",
+     "rate": "890.00",
+     "discount": null,
+     "taxable": "7120.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Notebook, 200 pages",
+     "hsn": "4820",
+     "quantity": "60",
+     "rate": "48.00",
+     "discount": null,
+     "taxable": "2880.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "10000.00",
+   "cgst": "900.00",
+   "sgst": "900.00",
+   "igst": null,
+   "round_off": null,
+   "total": "11800.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "old-tax-rate",
+  "data": {
+   "supplier_name": "Shree Demo Textiles",
+   "supplier_gstin": "24ABCDE1234F1Z6",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "ST/26-27/131",
+   "bill_date": "2026-12-17",
+   "lines": [
+    {
+     "description": "Readymade kurta",
+     "hsn": "6205",
+     "quantity": "30",
+     "rate": "720.00",
+     "discount": null,
+     "taxable": "21600.00",
+     "tax_rate": "12",
+     "unread": {}
+    }
+   ],
+   "taxable": "21600.00",
+   "cgst": "1296.00",
+   "sgst": "1296.00",
+   "igst": null,
+   "round_off": null,
+   "total": "24192.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "entered-twice",
+  "data": {
+   "supplier_name": "Shree Demo Textiles",
+   "supplier_gstin": "24ABCDE1234F1Z6",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "ST-26-27-118",
+   "bill_date": "2026-12-02",
+   "lines": [
+    {
+     "description": "Cotton shirting 58 in",
+     "hsn": "5208",
+     "quantity": "120",
+     "rate": "145.00",
+     "discount": null,
+     "taxable": "17400.00",
+     "tax_rate": "5",
+     "unread": {}
+    },
+    {
+     "description": "Poly-cotton lining",
+     "hsn": "5513",
+     "quantity": "80",
+     "rate": "62.50",
+     "discount": null,
+     "taxable": "5000.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "22400.00",
+   "cgst": "560.00",
+   "sgst": "560.00",
+   "igst": null,
+   "round_off": null,
+   "total": "23520.00",
+   "unread": {}
+  }
+ },
+ {
+  "name": "decided-approved",
+  "data": {
+   "supplier_name": "Shree Demo Textiles",
+   "supplier_gstin": "24ABCDE1234F1Z6",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "ST/26-27/094",
+   "bill_date": "2026-11-10",
+   "lines": [
+    {
+     "description": "Bedsheet, double",
+     "hsn": "6304",
+     "quantity": "24",
+     "rate": "410.00",
+     "discount": null,
+     "taxable": "9840.00",
+     "tax_rate": "5",
+     "unread": {}
+    },
+    {
+     "description": "Pillow cover, pair",
+     "hsn": "6304",
+     "quantity": "40",
+     "rate": "95.00",
+     "discount": null,
+     "taxable": "3800.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "13640.00",
+   "cgst": "341.00",
+   "sgst": "341.00",
+   "igst": null,
+   "round_off": null,
+   "total": "14322.00",
+   "unread": {}
+  },
+  "decision": {
+   "status": "approved"
+  }
+ },
+ {
+  "name": "decided-corrected",
+  "data": {
+   "supplier_name": "Example Office Supplies",
+   "supplier_gstin": "27KLMNO2468P1Z1",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "EOS/2178",
+   "bill_date": "2026-11-16",
+   "lines": [
+    {
+     "description": "File folder, box of 10",
+     "hsn": "4820",
+     "quantity": "48",
+     "rate": "210.00",
+     "discount": null,
+     "taxable": "9450.00",
+     "tax_rate": "18",
+     "unread": {}
+    },
+    {
+     "description": "Gel pen, pack of 5",
+     "hsn": "9608",
+     "quantity": "30",
+     "rate": "60.00",
+     "discount": null,
+     "taxable": "1800.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "11250.00",
+   "cgst": null,
+   "sgst": null,
+   "igst": "2025.00",
+   "round_off": null,
+   "total": "13275.00",
+   "unread": {}
+  },
+  "decision": {
+   "status": "approved",
+   "corrections": {
+    "lines.0.quantity": "45"
+   }
+  }
+ },
+ {
+  "name": "decided-with-reason",
+  "data": {
+   "supplier_name": "Dummy Electricals",
+   "supplier_gstin": "08BCDEF9753G1Z3",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "DE-26-3274",
+   "bill_date": "2026-11-19",
+   "lines": [
+    {
+     "description": "Ceiling fan 1200 mm",
+     "hsn": "8414",
+     "quantity": "5",
+     "rate": "1650.00",
+     "discount": null,
+     "taxable": "8250.00",
+     "tax_rate": "18",
+     "unread": {}
+    }
+   ],
+   "taxable": "8250.00",
+   "cgst": null,
+   "sgst": null,
+   "igst": "1485.00",
+   "round_off": null,
+   "total": "9700.00",
+   "unread": {}
+  },
+  "decision": {
+   "status": "approved",
+   "reason": "Supplier gave Rs 35 off and confirmed it by email"
+  }
+ },
+ {
+  "name": "decided-rejected",
+  "data": {
+   "supplier_name": "Test Kitchen Foods",
+   "supplier_gstin": "24UVWXY1357Z1ZV",
+   "buyer_gstin": "24PQRST4321L1ZS",
+   "place_of_supply": "24",
+   "bill_number": "TK-862",
+   "bill_date": "2026-11-24",
+   "lines": [
+    {
+     "description": "Dry fruit gift box",
+     "hsn": "2008",
+     "quantity": "20",
+     "rate": "480.00",
+     "discount": null,
+     "taxable": "9600.00",
+     "tax_rate": "5",
+     "unread": {}
+    }
+   ],
+   "taxable": "9600.00",
+   "cgst": null,
+   "sgst": null,
+   "igst": "480.00",
+   "round_off": null,
+   "total": "10080.00",
+   "unread": {}
+  },
+  "decision": {
+   "status": "rejected"
+  }
+ }
+]

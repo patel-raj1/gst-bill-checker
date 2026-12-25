@@ -1,0 +1,43 @@
+{
+ "supplier_name": "Pretend Lighting",
+ "supplier_gstin": "29WJLLV9512J1Z0",
+ "buyer_gstin": "24EQDXY8572W1ZV",
+ "place_of_supply": "24",
+ "bill_number": "A/3810/26-27",
+ "bill_date": "2026-07-14",
+ "lines": [
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "144",
+   "rate": "751.5",
+   "discount": "25",
+   "taxable": "108191.00",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "1",
+   "rate": "696.53",
+   "discount": "110",
+   "taxable": "586.53",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "2",
+   "rate": "510.43",
+   "discount": "25",
+   "taxable": "995.86",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "109773.39",
+ "cgst": null,
+ "sgst": null,
+ "igst": "5618.13",
+ "round_off": null,
+ "total": "115391.52"
+}

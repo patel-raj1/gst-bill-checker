@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Trial Lighting",
+ "supplier_gstin": "08IWGXP5531W1ZU",
+ "buyer_gstin": "24IXQRK6951T1Z1",
+ "place_of_supply": "24",
+ "bill_number": "GST2671",
+ "bill_date": "2026-07-28",
+ "lines": [
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "60.000",
+   "rate": "1213.5400",
+   "discount": null,
+   "taxable": "72812.40",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "1.000",
+   "rate": "1571.2500",
+   "discount": "110.00",
+   "taxable": "1461.25",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "12.000",
+   "rate": "1497.3900",
+   "discount": "25.00",
+   "taxable": "17943.68",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "12.000",
+   "rate": "1198.7200",
+   "discount": null,
+   "taxable": "14384.64",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "3.000",
+   "rate": "1970.2600",
+   "discount": "110.00",
+   "taxable": "5800.78",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "112402.75",
+ "cgst": null,
+ "sgst": null,
+ "igst": "19288.43",
+ "round_off": "-0.18",
+ "total": "131691.00",
+ "unread": {}
+}

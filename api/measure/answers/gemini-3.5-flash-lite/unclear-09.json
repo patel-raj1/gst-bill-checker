@@ -1,0 +1,27 @@
+{
+ "supplier_name": "Pretend Fabrics",
+ "supplier_gstin": "24ZFQIG8533N1ZL",
+ "buyer_gstin": "24ROQBV9434W1ZQ",
+ "place_of_supply": "24",
+ "bill_number": "INV-3319",
+ "bill_date": "2026-08-05",
+ "lines": [
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "2.000",
+   "rate": "1255.3500",
+   "discount": null,
+   "taxable": "2510.70",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "2510.70",
+ "cgst": "225.96",
+ "sgst": "225.96",
+ "igst": null,
+ "round_off": null,
+ "total": "2962.62",
+ "unread": {}
+}

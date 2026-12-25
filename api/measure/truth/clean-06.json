@@ -1,0 +1,61 @@
+{
+ "supplier_name": "Specimen Fabrics",
+ "supplier_gstin": "24QFWXD3047M1Z8",
+ "buyer_gstin": "24HNWJE2862I1ZU",
+ "place_of_supply": "24",
+ "bill_number": "INV-7928",
+ "bill_date": "2026-07-28",
+ "lines": [
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "60",
+   "rate": "726.65",
+   "discount": null,
+   "taxable": "43599.00",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "60",
+   "rate": "1161.36",
+   "discount": null,
+   "taxable": "69681.60",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "3",
+   "rate": "1811.67",
+   "discount": null,
+   "taxable": "5435.01",
+   "tax_rate": "18"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "1",
+   "rate": "1814.29",
+   "discount": "110",
+   "taxable": "1704.29",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "2",
+   "rate": "241.32",
+   "discount": "25",
+   "taxable": "457.64",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "120877.54",
+ "cgst": "8045.04",
+ "sgst": "8045.04",
+ "igst": null,
+ "round_off": "0.38",
+ "total": "136968.00"
+}

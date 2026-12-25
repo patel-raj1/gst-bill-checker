@@ -1,0 +1,27 @@
+{
+ "supplier_name": "Trial Tools",
+ "supplier_gstin": "24QGJGH9441V1ZM",
+ "buyer_gstin": "24ZETAA2875W1ZO",
+ "place_of_supply": "24",
+ "bill_number": "A/8394/26-27",
+ "bill_date": "2026-07-27",
+ "lines": [
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "25.000",
+   "rate": "1764.5800",
+   "discount": "25.00",
+   "taxable": "44089.50",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "44089.50",
+ "cgst": "3968.06",
+ "sgst": "3968.06",
+ "igst": null,
+ "round_off": "0.38",
+ "total": "52026.00",
+ "unread": {}
+}

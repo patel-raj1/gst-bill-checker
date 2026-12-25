@@ -1,0 +1,79 @@
+{
+ "supplier_name": "Specimen Paints",
+ "supplier_gstin": "24HEBFH0714P1Z3",
+ "buyer_gstin": "24YBSOO8465S1ZR",
+ "place_of_supply": "24",
+ "bill_number": "3114",
+ "bill_date": "2026-08-17",
+ "lines": [
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "12",
+   "rate": "2085.7",
+   "discount": null,
+   "taxable": "25028.40",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "60",
+   "rate": "813.32",
+   "discount": null,
+   "taxable": "48799.20",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "1",
+   "rate": "784.38",
+   "discount": null,
+   "taxable": "784.38",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "1",
+   "rate": "687.92",
+   "discount": "110",
+   "taxable": "577.92",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "1",
+   "rate": "2472.7",
+   "discount": "25",
+   "taxable": "2447.70",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "60",
+   "rate": "1863.53",
+   "discount": null,
+   "taxable": "111811.80",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "12",
+   "rate": "2428.88",
+   "discount": "25",
+   "taxable": "29121.56",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "218570.96",
+ "cgst": "17796.89",
+ "sgst": "17796.89",
+ "igst": null,
+ "round_off": "0.26",
+ "total": "254165.00"
+}

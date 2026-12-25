@@ -1,0 +1,77 @@
+{
+ "supplier_name": "Specimen Paints",
+ "supplier_gstin": "33DXWYG3980N1Z4",
+ "buyer_gstin": "24FFZLR1986B1Z1",
+ "place_of_supply": "24",
+ "bill_number": "GST2388",
+ "bill_date": "2026-10-07",
+ "lines": [
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "144.000",
+   "rate": "1490.7000",
+   "discount": null,
+   "taxable": "214660.80",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "2.000",
+   "rate": "1170.2000",
+   "discount": "110.00",
+   "taxable": "2230.40",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "2.500",
+   "rate": "2115.4900",
+   "discount": null,
+   "taxable": "5288.73",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "144.000",
+   "rate": "1812.8400",
+   "discount": null,
+   "taxable": "261048.96",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "25.000",
+   "rate": "1335.8500",
+   "discount": null,
+   "taxable": "33396.25",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "144.000",
+   "rate": "1683.6600",
+   "discount": null,
+   "taxable": "242447.04",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "759072.18",
+ "cgst": null,
+ "sgst": null,
+ "igst": "135945.46",
+ "round_off": null,
+ "total": "895017.64",
+ "unread": {}
+}

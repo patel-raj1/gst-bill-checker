@@ -1,0 +1,27 @@
+{
+ "supplier_name": "Mock Paints",
+ "supplier_gstin": "08QJOET1566E1Z1",
+ "buyer_gstin": "24IFMPE5069C1ZG",
+ "place_of_supply": "24",
+ "bill_number": "A/292/26-27",
+ "bill_date": "2026-08-24",
+ "lines": [
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "2.500",
+   "rate": "2584.3900",
+   "discount": null,
+   "taxable": "6460.98",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "6460.98",
+ "cgst": null,
+ "sgst": null,
+ "igst": "323.05",
+ "round_off": "-0.03",
+ "total": "6784.00",
+ "unread": {}
+}

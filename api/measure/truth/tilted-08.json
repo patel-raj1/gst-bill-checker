@@ -1,0 +1,34 @@
+{
+ "supplier_name": "Invented Lighting",
+ "supplier_gstin": "24LHDQA9621D1ZK",
+ "buyer_gstin": "24CVLBK4484O1ZN",
+ "place_of_supply": "24",
+ "bill_number": "A/2419/26-27",
+ "bill_date": "2026-10-14",
+ "lines": [
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "144",
+   "rate": "1368.35",
+   "discount": null,
+   "taxable": "197042.40",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "1",
+   "rate": "448.37",
+   "discount": null,
+   "taxable": "448.37",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "197490.77",
+ "cgst": "17774.17",
+ "sgst": "17774.17",
+ "igst": null,
+ "round_off": "-0.11",
+ "total": "233039.00"
+}

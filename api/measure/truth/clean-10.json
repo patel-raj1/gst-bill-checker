@@ -1,0 +1,52 @@
+{
+ "supplier_name": "Mock Fabrics",
+ "supplier_gstin": "24HMGIY9726C1ZY",
+ "buyer_gstin": "24VOQYN4345K1ZF",
+ "place_of_supply": "24",
+ "bill_number": "A/2420/26-27",
+ "bill_date": "2026-09-10",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "144",
+   "rate": "690.57",
+   "discount": null,
+   "taxable": "99442.08",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "3",
+   "rate": "1538.25",
+   "discount": null,
+   "taxable": "4614.75",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "144",
+   "rate": "1995.27",
+   "discount": "110",
+   "taxable": "287208.88",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "144",
+   "rate": "1569.63",
+   "discount": "25",
+   "taxable": "226001.72",
+   "tax_rate": "5"
+  }
+ ],
+ "taxable": "617267.43",
+ "cgst": "22195.38",
+ "sgst": "22195.38",
+ "igst": null,
+ "round_off": "-0.19",
+ "total": "661658.00"
+}

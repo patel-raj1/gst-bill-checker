@@ -1,0 +1,87 @@
+{
+ "supplier_name": "Invented Plastics",
+ "supplier_gstin": "24QVEUW5585T1ZN",
+ "buyer_gstin": "24ECGLY1631R1Z5",
+ "place_of_supply": "24",
+ "bill_number": "A/2469/26-27",
+ "bill_date": "2026-10-21",
+ "lines": [
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "1.000",
+   "rate": "381.0700",
+   "discount": null,
+   "taxable": "381.07",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "3.000",
+   "rate": "1157.1300",
+   "discount": null,
+   "taxable": "3471.39",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "25.000",
+   "rate": "1691.7600",
+   "discount": null,
+   "taxable": "42294.00",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "144.000",
+   "rate": "1467.4700",
+   "discount": null,
+   "taxable": "211315.68",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "25.000",
+   "rate": "731.0500",
+   "discount": null,
+   "taxable": "18276.25",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "12.000",
+   "rate": "2467.6900",
+   "discount": null,
+   "taxable": "29612.28",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "1.000",
+   "rate": "2449.4200",
+   "discount": null,
+   "taxable": "2449.42",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "307800.09",
+ "cgst": "12016.92",
+ "sgst": "12016.92",
+ "igst": null,
+ "round_off": null,
+ "total": "331833.93",
+ "unread": {}
+}

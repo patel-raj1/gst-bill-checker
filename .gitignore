@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+node_modules/
+dist/
+*.tsbuildinfo
+spike/
+.pgdata/
+measure-cache/
+start-local.bat

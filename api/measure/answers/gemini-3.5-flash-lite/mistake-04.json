@@ -1,0 +1,37 @@
+{
+ "supplier_name": "Specimen Tools",
+ "supplier_gstin": "33ZKCCK5824C1ZP",
+ "buyer_gstin": "24CEGGB5003A1Z2",
+ "place_of_supply": "24",
+ "bill_number": "GST7355",
+ "bill_date": "2026-09-09",
+ "lines": [
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "25.000",
+   "rate": "201.1900",
+   "discount": null,
+   "taxable": "5119.75",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "1.000",
+   "rate": "932.3100",
+   "discount": "110.00",
+   "taxable": "822.31",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "5852.06",
+ "cgst": null,
+ "sgst": null,
+ "igst": "399.50",
+ "round_off": "0.44",
+ "total": "6252.00",
+ "unread": {}
+}

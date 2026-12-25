@@ -1,0 +1,47 @@
+{
+ "supplier_name": "Practice Tools",
+ "supplier_gstin": "07QKUWR0445L1ZP",
+ "buyer_gstin": "24WJRUF4595R1ZD",
+ "place_of_supply": "24",
+ "bill_number": "INV-3791",
+ "bill_date": "2026-10-10",
+ "lines": [
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "60.000",
+   "rate": "1378.6700",
+   "discount": "25.00",
+   "taxable": "82695.20",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "1.000",
+   "rate": "1497.1500",
+   "discount": "110.00",
+   "taxable": "1387.15",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "2.000",
+   "rate": "832.8300",
+   "discount": null,
+   "taxable": "1665.66",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "85748.01",
+ "cgst": null,
+ "sgst": null,
+ "igst": "15254.31",
+ "round_off": "-0.32",
+ "total": "101002.00",
+ "unread": {}
+}

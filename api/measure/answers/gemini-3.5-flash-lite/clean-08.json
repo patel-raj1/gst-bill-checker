@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Pretend Tools",
+ "supplier_gstin": "08YEGAW4211N1ZA",
+ "buyer_gstin": "24ZBGIC9194S1ZM",
+ "place_of_supply": "24",
+ "bill_number": "A/4535/26-27",
+ "bill_date": "2026-11-26",
+ "lines": [
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "1.000",
+   "rate": "2163.7600",
+   "discount": null,
+   "taxable": "2163.76",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "1.000",
+   "rate": "1258.0800",
+   "discount": null,
+   "taxable": "1258.08",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "1.000",
+   "rate": "1909.4900",
+   "discount": null,
+   "taxable": "1909.49",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "2.000",
+   "rate": "1048.8900",
+   "discount": null,
+   "taxable": "2097.78",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "144.000",
+   "rate": "1766.7300",
+   "discount": null,
+   "taxable": "254409.12",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "261838.23",
+ "cgst": null,
+ "sgst": null,
+ "igst": "14057.70",
+ "round_off": null,
+ "total": "275895.93",
+ "unread": {}
+}

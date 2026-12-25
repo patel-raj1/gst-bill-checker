@@ -1,0 +1,37 @@
+{
+ "supplier_name": "Pretend Fabrics",
+ "supplier_gstin": "24BWZBI2147A1ZF",
+ "buyer_gstin": "24ABAYL0833G1ZP",
+ "place_of_supply": "24",
+ "bill_number": "A/6618/26-27",
+ "bill_date": "2026-10-10",
+ "lines": [
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "25.000",
+   "rate": "135.7100",
+   "discount": null,
+   "taxable": "3392.75",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "25.000",
+   "rate": "358.3700",
+   "discount": "110.00",
+   "taxable": "8849.25",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "12242.00",
+ "cgst": "1101.78",
+ "sgst": "1101.78",
+ "igst": null,
+ "round_off": null,
+ "total": "14545.56",
+ "unread": {}
+}

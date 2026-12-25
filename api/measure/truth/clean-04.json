@@ -1,0 +1,79 @@
+{
+ "supplier_name": "Invented Tools",
+ "supplier_gstin": "27GQTYR5853E1ZJ",
+ "buyer_gstin": "24AROYW2209R1ZI",
+ "place_of_supply": "24",
+ "bill_number": "4",
+ "bill_date": "2026-05-28",
+ "lines": [
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "2",
+   "rate": "1465.49",
+   "discount": null,
+   "taxable": "2930.98",
+   "tax_rate": "18"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "25",
+   "rate": "2531.89",
+   "discount": null,
+   "taxable": "63297.25",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "25",
+   "rate": "2323.4",
+   "discount": "25",
+   "taxable": "58060.00",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "1",
+   "rate": "1815.13",
+   "discount": null,
+   "taxable": "1815.13",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "25",
+   "rate": "1085.27",
+   "discount": null,
+   "taxable": "27131.75",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "3",
+   "rate": "2074.66",
+   "discount": "25",
+   "taxable": "6198.98",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "3",
+   "rate": "1293.06",
+   "discount": null,
+   "taxable": "3879.18",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "163313.27",
+ "cgst": null,
+ "sgst": null,
+ "igst": "28354.55",
+ "round_off": "0.18",
+ "total": "191668.00"
+}

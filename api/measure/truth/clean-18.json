@@ -1,0 +1,70 @@
+{
+ "supplier_name": "Trial Fabrics",
+ "supplier_gstin": "07DMJVM6021I1ZM",
+ "buyer_gstin": "24NTHPV1057X1ZB",
+ "place_of_supply": "24",
+ "bill_number": "GST5359",
+ "bill_date": "2026-10-02",
+ "lines": [
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "25",
+   "rate": "231.59",
+   "discount": null,
+   "taxable": "5789.75",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "60",
+   "rate": "2039.79",
+   "discount": "110",
+   "taxable": "122277.40",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "3",
+   "rate": "2588.28",
+   "discount": "25",
+   "taxable": "7739.84",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "144",
+   "rate": "1853.14",
+   "discount": null,
+   "taxable": "266852.16",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "12",
+   "rate": "1025.72",
+   "discount": null,
+   "taxable": "12308.64",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "60",
+   "rate": "1372.48",
+   "discount": null,
+   "taxable": "82348.80",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "497316.59",
+ "cgst": null,
+ "sgst": null,
+ "igst": "52219.90",
+ "round_off": "-0.49",
+ "total": "549536.00"
+}

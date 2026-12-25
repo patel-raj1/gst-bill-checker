@@ -1,0 +1,57 @@
+{
+ "supplier_name": "Mock Grocers",
+ "supplier_gstin": "24KLVEF8102G1ZI",
+ "buyer_gstin": "24JNWSL5950W1Z8",
+ "place_of_supply": "24",
+ "bill_number": "A/461/26-27",
+ "bill_date": "2026-05-24",
+ "lines": [
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "3.000",
+   "rate": "1988.8400",
+   "discount": "110.00",
+   "taxable": "5856.52",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "1.000",
+   "rate": "1349.2700",
+   "discount": null,
+   "taxable": "1349.27",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "1.000",
+   "rate": "363.1300",
+   "discount": null,
+   "taxable": "363.13",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60.000",
+   "rate": "2327.0700",
+   "discount": null,
+   "taxable": "139624.20",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "147193.12",
+ "cgst": "12843.10",
+ "sgst": "12843.10",
+ "igst": null,
+ "round_off": null,
+ "total": "172879.32",
+ "unread": {}
+}

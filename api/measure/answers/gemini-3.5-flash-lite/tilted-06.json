@@ -1,0 +1,57 @@
+{
+ "supplier_name": "Trial Plastics",
+ "supplier_gstin": "08ZRMAB2134S1ZL",
+ "buyer_gstin": "24WUVMS5282F1ZL",
+ "place_of_supply": "24",
+ "bill_number": "INV-8272",
+ "bill_date": "2026-08-05",
+ "lines": [
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "1.000",
+   "rate": "1198.9800",
+   "discount": "25.00",
+   "taxable": "1173.98",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "60.000",
+   "rate": "349.2800",
+   "discount": "25.00",
+   "taxable": "20931.80",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "144.000",
+   "rate": "1746.9300",
+   "discount": null,
+   "taxable": "251557.92",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "3.000",
+   "rate": "735.9800",
+   "discount": null,
+   "taxable": "2207.94",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "275871.64",
+ "cgst": null,
+ "sgst": null,
+ "igst": "13946.20",
+ "round_off": "0.16",
+ "total": "289818.00",
+ "unread": {}
+}

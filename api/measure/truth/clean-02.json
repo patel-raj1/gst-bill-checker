@@ -1,0 +1,61 @@
+{
+ "supplier_name": "Invented Paints",
+ "supplier_gstin": "33XGKYM8486Z1ZQ",
+ "buyer_gstin": "24AFDBS1680W1ZE",
+ "place_of_supply": "24",
+ "bill_number": "GST1908",
+ "bill_date": "2026-09-07",
+ "lines": [
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "12",
+   "rate": "1314.17",
+   "discount": null,
+   "taxable": "15770.04",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "144",
+   "rate": "1960.42",
+   "discount": "110",
+   "taxable": "282190.48",
+   "tax_rate": "5"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "12",
+   "rate": "179.85",
+   "discount": null,
+   "taxable": "2158.20",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "12",
+   "rate": "1323.67",
+   "discount": "25",
+   "taxable": "15859.04",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "1",
+   "rate": "1160.36",
+   "discount": "110",
+   "taxable": "1050.36",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "317028.12",
+ "cgst": null,
+ "sgst": null,
+ "igst": "18330.19",
+ "round_off": "-0.31",
+ "total": "335358.00"
+}

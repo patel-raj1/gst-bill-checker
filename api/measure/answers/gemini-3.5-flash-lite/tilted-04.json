@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Pretend Paints",
+ "supplier_gstin": "24HWITW9508A1Z0",
+ "buyer_gstin": "24JWENO3552S1ZT",
+ "place_of_supply": "24",
+ "bill_number": "GST558",
+ "bill_date": "2026-04-20",
+ "lines": [
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60.000",
+   "rate": "598.0900",
+   "discount": "25.00",
+   "taxable": "35860.40",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "3.000",
+   "rate": "2130.3300",
+   "discount": null,
+   "taxable": "6390.99",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "60.000",
+   "rate": "1363.6200",
+   "discount": "110.00",
+   "taxable": "81707.20",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "25.000",
+   "rate": "1380.7200",
+   "discount": "110.00",
+   "taxable": "34408.00",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "1.000",
+   "rate": "1422.9800",
+   "discount": null,
+   "taxable": "1422.98",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "159789.57",
+ "cgst": "8977.60",
+ "sgst": "8977.60",
+ "igst": null,
+ "round_off": "0.23",
+ "total": "177745.00",
+ "unread": {}
+}

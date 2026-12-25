@@ -1,0 +1,87 @@
+{
+ "supplier_name": "Trial Plastics",
+ "supplier_gstin": "29PAYFB1844F1ZO",
+ "buyer_gstin": "24QDDJQ4951A1ZS",
+ "place_of_supply": "24",
+ "bill_number": "A/2005/26-27",
+ "bill_date": "2026-07-18",
+ "lines": [
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "3.000",
+   "rate": "1672.2800",
+   "discount": "25.00",
+   "taxable": "4991.84",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "25.000",
+   "rate": "1886.8800",
+   "discount": null,
+   "taxable": "47172.00",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "144.000",
+   "rate": "1095.8000",
+   "discount": "110.00",
+   "taxable": "157685.20",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "144.000",
+   "rate": "2536.5000",
+   "discount": null,
+   "taxable": "365256.00",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "25.000",
+   "rate": "880.1400",
+   "discount": null,
+   "taxable": "22003.50",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "1.000",
+   "rate": "2042.7700",
+   "discount": "25.00",
+   "taxable": "2017.77",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "1.000",
+   "rate": "852.7500",
+   "discount": null,
+   "taxable": "852.75",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "599979.06",
+ "cgst": null,
+ "sgst": null,
+ "igst": "39751.56",
+ "round_off": "0.38",
+ "total": "639731.00",
+ "unread": {}
+}

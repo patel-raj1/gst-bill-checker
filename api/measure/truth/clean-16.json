@@ -1,0 +1,43 @@
+{
+ "supplier_name": "Trial Packaging",
+ "supplier_gstin": "24XSAOG5472S1ZQ",
+ "buyer_gstin": "24QKUMX5550A1ZM",
+ "place_of_supply": "24",
+ "bill_number": "INV-6954",
+ "bill_date": "2026-04-10",
+ "lines": [
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "25",
+   "rate": "171.93",
+   "discount": "110",
+   "taxable": "4188.25",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "144",
+   "rate": "977.89",
+   "discount": "25",
+   "taxable": "140791.16",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "12",
+   "rate": "364.05",
+   "discount": "25",
+   "taxable": "4343.60",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "149323.01",
+ "cgst": "13439.07",
+ "sgst": "13439.07",
+ "igst": null,
+ "round_off": null,
+ "total": "176201.15"
+}

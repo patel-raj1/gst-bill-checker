@@ -1,0 +1,57 @@
+{
+ "supplier_name": "Invented Grocers",
+ "supplier_gstin": "08VADWY8567P1ZI",
+ "buyer_gstin": "24JFSMT8145Z1ZQ",
+ "place_of_supply": "24",
+ "bill_number": "GST6586",
+ "bill_date": "2026-07-21",
+ "lines": [
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "144.000",
+   "rate": "2551.5300",
+   "discount": "110.00",
+   "taxable": "367310.32",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "12.000",
+   "rate": "1582.4700",
+   "discount": "25.00",
+   "taxable": "18964.64",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "144.000",
+   "rate": "921.4200",
+   "discount": "110.00",
+   "taxable": "132574.48",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "2.000",
+   "rate": "1810.7100",
+   "discount": "110.00",
+   "taxable": "3511.42",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "522360.86",
+ "cgst": null,
+ "sgst": null,
+ "igst": "43809.21",
+ "round_off": "-0.07",
+ "total": "566170.00",
+ "unread": {}
+}

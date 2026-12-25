@@ -1,0 +1,25 @@
+{
+ "supplier_name": "Mock Grocers",
+ "supplier_gstin": "29GHOVB3688O1ZZ",
+ "buyer_gstin": "24OUWEF4129V1ZX",
+ "place_of_supply": "24",
+ "bill_number": "A/9052/26-27",
+ "bill_date": "2026-05-01",
+ "lines": [
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60",
+   "rate": "1871.42",
+   "discount": null,
+   "taxable": "112285.20",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "112285.20",
+ "cgst": null,
+ "sgst": null,
+ "igst": "20211.34",
+ "round_off": "0.46",
+ "total": "132497.00"
+}

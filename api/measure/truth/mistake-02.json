@@ -1,0 +1,43 @@
+{
+ "supplier_name": "Pretend Stationers",
+ "supplier_gstin": "27YVXYG4426A1ZF",
+ "buyer_gstin": "24RXOHM7533Q1ZN",
+ "place_of_supply": "24",
+ "bill_number": "904",
+ "bill_date": "2026-10-10",
+ "lines": [
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "60",
+   "rate": "1454.79",
+   "discount": "25",
+   "taxable": "87352.40",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "144",
+   "rate": "939.24",
+   "discount": "25",
+   "taxable": "135225.56",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "1",
+   "rate": "428.69",
+   "discount": null,
+   "taxable": "428.69",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "222916.65",
+ "cgst": null,
+ "sgst": null,
+ "igst": "22545.67",
+ "round_off": null,
+ "total": "245462.32"
+}

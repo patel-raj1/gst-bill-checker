@@ -1,0 +1,70 @@
+{
+ "supplier_name": "Invented Grocers",
+ "supplier_gstin": "27LWDFW8004E1ZR",
+ "buyer_gstin": "24OVIZK8832G1ZI",
+ "place_of_supply": "24",
+ "bill_number": "INV-474",
+ "bill_date": "2026-05-09",
+ "lines": [
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "12",
+   "rate": "1846.61",
+   "discount": null,
+   "taxable": "22159.32",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "12",
+   "rate": "589.9",
+   "discount": null,
+   "taxable": "7078.80",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "60",
+   "rate": "2378.61",
+   "discount": null,
+   "taxable": "142716.60",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "2.5",
+   "rate": "789.99",
+   "discount": "110",
+   "taxable": "1864.98",
+   "tax_rate": "5"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60",
+   "rate": "2391.2",
+   "discount": "25",
+   "taxable": "143447.00",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "144",
+   "rate": "393.82",
+   "discount": "110",
+   "taxable": "56600.08",
+   "tax_rate": "5"
+  }
+ ],
+ "taxable": "373866.78",
+ "cgst": null,
+ "sgst": null,
+ "igst": "59695.56",
+ "round_off": "-0.34",
+ "total": "433562.00"
+}

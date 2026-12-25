@@ -1,0 +1,47 @@
+{
+ "supplier_name": "Pretend Plastics",
+ "supplier_gstin": "27ETRDG1930K1Z0",
+ "buyer_gstin": "24GWGOG5435E1ZR",
+ "place_of_supply": "24",
+ "bill_number": "A/6713/26-27",
+ "bill_date": "2026-08-22",
+ "lines": [
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "25.000",
+   "rate": "937.2900",
+   "discount": null,
+   "taxable": "23432.25",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "3.000",
+   "rate": "2228.8700",
+   "discount": "25.00",
+   "taxable": "6661.61",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "3.000",
+   "rate": "2383.6400",
+   "discount": null,
+   "taxable": "7150.92",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "37244.78",
+ "cgst": null,
+ "sgst": null,
+ "igst": "5838.05",
+ "round_off": null,
+ "total": "43082.83",
+ "unread": {}
+}

@@ -1,0 +1,43 @@
+{
+ "supplier_name": "Pretend Stationers",
+ "supplier_gstin": "24EOEXN0032L1ZO",
+ "buyer_gstin": "24BHNPG1741K1ZC",
+ "place_of_supply": "24",
+ "bill_number": "GST5828",
+ "bill_date": "2026-08-03",
+ "lines": [
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "3",
+   "rate": "1133.72",
+   "discount": null,
+   "taxable": "3401.16",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "144",
+   "rate": "1766.02",
+   "discount": null,
+   "taxable": "254306.88",
+   "tax_rate": "18"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "2",
+   "rate": "1703.46",
+   "discount": "25",
+   "taxable": "3381.92",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "261089.96",
+ "cgst": "23498.10",
+ "sgst": "23498.10",
+ "igst": null,
+ "round_off": "-0.16",
+ "total": "308086.00"
+}

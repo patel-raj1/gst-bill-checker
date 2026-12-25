@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Mock Lighting",
+ "supplier_gstin": "08TKMLH5802P1ZD",
+ "buyer_gstin": "24ZCDFJ6183T1ZU",
+ "place_of_supply": "24",
+ "bill_number": "8961",
+ "bill_date": "2026-09-10",
+ "lines": [
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "1.000",
+   "rate": "2096.9400",
+   "discount": null,
+   "taxable": "2096.94",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "12.000",
+   "rate": "1988.8200",
+   "discount": "110.00",
+   "taxable": "23755.84",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "144.000",
+   "rate": "529.3600",
+   "discount": null,
+   "taxable": "76227.84",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "3.000",
+   "rate": "648.6400",
+   "discount": "25.00",
+   "taxable": "1920.92",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Emulsion paint 4 L",
+   "hsn": "3209",
+   "quantity": "3.000",
+   "rate": "2472.9300",
+   "discount": "25.00",
+   "taxable": "7393.79",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "111395.33",
+ "cgst": null,
+ "sgst": null,
+ "igst": "9891.82",
+ "round_off": "-0.15",
+ "total": "121287.00",
+ "unread": {}
+}

@@ -1,0 +1,67 @@
+{
+ "supplier_name": "Mock Packaging",
+ "supplier_gstin": "33FOXNJ4319L1ZF",
+ "buyer_gstin": "24WLEHT3201J1Z6",
+ "place_of_supply": "24",
+ "bill_number": "INV-6311",
+ "bill_date": "2026-05-14",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "1.000",
+   "rate": "1720.3900",
+   "discount": "110.00",
+   "taxable": "1610.39",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "1.000",
+   "rate": "651.2800",
+   "discount": null,
+   "taxable": "651.28",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "144.000",
+   "rate": "886.9200",
+   "discount": "25.00",
+   "taxable": "127691.48",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "3.000",
+   "rate": "2389.4300",
+   "discount": null,
+   "taxable": "7168.29",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "3.000",
+   "rate": "2212.3900",
+   "discount": null,
+   "taxable": "6637.17",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "143758.61",
+ "cgst": null,
+ "sgst": null,
+ "igst": "25013.72",
+ "round_off": null,
+ "total": "168772.33",
+ "unread": {}
+}

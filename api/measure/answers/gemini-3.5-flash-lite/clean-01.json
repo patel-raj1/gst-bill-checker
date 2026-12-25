@@ -1,0 +1,27 @@
+{
+ "supplier_name": "Pretend Plastics",
+ "supplier_gstin": "07TPGPC160601ZG",
+ "buyer_gstin": "24AXMIK5696L1Z3",
+ "place_of_supply": "24",
+ "bill_number": "INV-9848",
+ "bill_date": "2026-10-24",
+ "lines": [
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "60.000",
+   "rate": "1456.7100",
+   "discount": null,
+   "taxable": "87402.60",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "87402.60",
+ "cgst": null,
+ "sgst": null,
+ "igst": "15732.47",
+ "round_off": "-0.07",
+ "total": "103135.00",
+ "unread": {}
+}

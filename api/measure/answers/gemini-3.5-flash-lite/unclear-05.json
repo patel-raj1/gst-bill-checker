@@ -1,0 +1,27 @@
+{
+ "supplier_name": "Pretend Plastics",
+ "supplier_gstin": "24DZOAU4703N1ZJ",
+ "buyer_gstin": "24XOVLY6793J1Z9",
+ "place_of_supply": "24",
+ "bill_number": "1177",
+ "bill_date": "2026-05-09",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "3.000",
+   "rate": "420.5200",
+   "discount": null,
+   "taxable": "1261.56",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "1261.56",
+ "cgst": "113.54",
+ "sgst": "113.54",
+ "igst": null,
+ "round_off": "0.36",
+ "total": "1489.00",
+ "unread": {}
+}

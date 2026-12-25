@@ -1,0 +1,57 @@
+{
+ "supplier_name": "Trial Packaging",
+ "supplier_gstin": "33NANKX5967Z1ZU",
+ "buyer_gstin": "24GPJTW1752H1ZA",
+ "place_of_supply": "24",
+ "bill_number": "A/8291/26-27",
+ "bill_date": "2026-05-26",
+ "lines": [
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "144.000",
+   "rate": "209.7900",
+   "discount": "110.00",
+   "taxable": "30099.76",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "60.000",
+   "rate": "999.5700",
+   "discount": "110.00",
+   "taxable": "59864.20",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "12.000",
+   "rate": "2307.6100",
+   "discount": "25.00",
+   "taxable": "27666.32",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "3.000",
+   "rate": "1926.8400",
+   "discount": "110.00",
+   "taxable": "5670.52",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "123300.80",
+ "cgst": null,
+ "sgst": null,
+ "igst": "14684.55",
+ "round_off": "-0.35",
+ "total": "137985.00",
+ "unread": {}
+}

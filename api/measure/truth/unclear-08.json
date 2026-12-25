@@ -1,0 +1,34 @@
+{
+ "supplier_name": "Trial Grocers",
+ "supplier_gstin": "08MXXDL1693G1Z6",
+ "buyer_gstin": "24HGRKM4652J1Z2",
+ "place_of_supply": "24",
+ "bill_number": "9100",
+ "bill_date": "2026-05-04",
+ "lines": [
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "25",
+   "rate": "284.3",
+   "discount": "110",
+   "taxable": "6997.50",
+   "tax_rate": "5"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "3",
+   "rate": "1748.7",
+   "discount": null,
+   "taxable": "5246.10",
+   "tax_rate": "18"
+  }
+ ],
+ "taxable": "12243.60",
+ "cgst": null,
+ "sgst": null,
+ "igst": "1294.17",
+ "round_off": null,
+ "total": "13537.77"
+}

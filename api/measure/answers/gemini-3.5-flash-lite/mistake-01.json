@@ -1,0 +1,87 @@
+{
+ "supplier_name": "Pretend Tools",
+ "supplier_gstin": "27TELFU5058T1ZB",
+ "buyer_gstin": "24KVBHY4754W1ZM",
+ "place_of_supply": "24",
+ "bill_number": "INV-5419",
+ "bill_date": "2026-04-24",
+ "lines": [
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "12.000",
+   "rate": "1222.8600",
+   "discount": "25.00",
+   "taxable": "14649.32",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "60.000",
+   "rate": "1248.8200",
+   "discount": null,
+   "taxable": "74929.20",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Turmeric powder",
+   "hsn": "0910",
+   "quantity": "1.000",
+   "rate": "1154.5000",
+   "discount": "25.00",
+   "taxable": "1129.50",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Steel wrench 12 mm",
+   "hsn": "8204",
+   "quantity": "2.000",
+   "rate": "1079.7200",
+   "discount": null,
+   "taxable": "2159.44",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "60.000",
+   "rate": "1540.0300",
+   "discount": "110.00",
+   "taxable": "92291.80",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "60.000",
+   "rate": "2127.6000",
+   "discount": "25.00",
+   "taxable": "127631.00",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Ceiling fan",
+   "hsn": "8414",
+   "quantity": "12.000",
+   "rate": "2139.4300",
+   "discount": null,
+   "taxable": "25673.16",
+   "tax_rate": "18.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "338463.42",
+ "cgst": null,
+ "sgst": null,
+ "igst": "49131.37",
+ "round_off": "0.21",
+ "total": "387695.00",
+ "unread": {}
+}

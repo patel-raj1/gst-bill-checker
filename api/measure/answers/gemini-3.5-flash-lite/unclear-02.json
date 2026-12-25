@@ -1,0 +1,57 @@
+{
+ "supplier_name": "Practice Packaging",
+ "supplier_gstin": "24ADPHU7121Z1ZQ",
+ "buyer_gstin": "24CFYBW1356S1ZY",
+ "place_of_supply": "24",
+ "bill_number": "INV-6957",
+ "bill_date": "2026-10-14",
+ "lines": [
+  {
+   "description": "Silk thread reel",
+   "hsn": "5204",
+   "quantity": "25.000",
+   "rate": "1361.6800",
+   "discount": null,
+   "taxable": "34042.00",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "144.000",
+   "rate": "373.3200",
+   "discount": null,
+   "taxable": "53758.08",
+   "tax_rate": "18.00",
+   "unread": {}
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "25.000",
+   "rate": "590.5400",
+   "discount": "25.00",
+   "taxable": "14738.50",
+   "tax_rate": "5.00",
+   "unread": {}
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "144.000",
+   "rate": "295.0600",
+   "discount": null,
+   "taxable": "42488.64",
+   "tax_rate": "5.00",
+   "unread": {}
+  }
+ ],
+ "taxable": "145027.22",
+ "cgst": "7119.96",
+ "sgst": "7119.96",
+ "igst": null,
+ "round_off": "-0.14",
+ "total": "159267.00",
+ "unread": {}
+}

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Colours come from a triplicate bill book: white, yellow and pink copies, carbon-blue ink and a red pencil. */
+@custom-variant wide-up (@media (width >= 900px));
+@custom-variant max-wide (@media (width < 900px));
+
+@theme {
+  --font-sans: "Anek Latin Variable", system-ui, sans-serif;
+  --color-carbon: #26348b;
+  --color-carbon-deep: #1a2466;
+  --color-ink: #1b2040;
+  --color-soft: #565d80;
+  --color-desk: #e8ebf5;
+  --color-rule: #c5cbe2;
+  --color-yellow-copy: #fdf3c4;
+  --color-pink-copy: #fbe1e6;
+  --color-pencil: #b81f2d;
+  --color-caution: #7a5200;
+  --color-good: #17693f;
+}
+
+@layer base {
+  html {
+    scroll-padding-bottom: 7rem; /* keeps a focused field above the approve bar */
+  }
+  body {
+    background: var(--color-desk);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-carbon);
+    outline-offset: 2px;
+  }
+  header :focus-visible {
+    outline-color: white;
+  }
+}
+
+@layer components {
+  .wide {
+    font-stretch: 112%;
+  }
+  .narrow {
+    font-stretch: 82%;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    border: 1.5px solid var(--color-carbon);
+    padding: 0.375rem 1.125rem;
+    font-weight: 600;
+    color: var(--color-carbon);
+    background: white;
+  }
+  .btn:hover:not(:disabled) {
+    background: #f1f3fb;
+  }
+  .btn:disabled {
+    border-color: var(--color-rule);
+    color: var(--color-soft);
+    background: transparent;
+    cursor: not-allowed;
+  }
+  .btn-main:not(:disabled) {
+    background: var(--color-carbon);
+    color: white;
+  }
+  .btn-main:hover:not(:disabled) {
+    background: var(--color-carbon-deep);
+  }
+  .stamp {
+    display: inline-block;
+    transform: rotate(-3deg);
+    border: 3px solid currentColor;
+    border-radius: 0.375rem;
+    padding: 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+}
+
+/* The red pencil draws itself once when the home page opens. */
+.pencil-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pencil-ring {
+    animation: draw 0.9s 0.35s ease-in-out backwards;
+  }
+  .pencil-note {
+    animation: appear 0.3s 1.15s backwards;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

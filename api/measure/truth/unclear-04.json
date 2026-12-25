@@ -1,0 +1,79 @@
+{
+ "supplier_name": "Invented Lighting",
+ "supplier_gstin": "33HWSAF1276H1Z4",
+ "buyer_gstin": "24ESYYO1689V1ZK",
+ "place_of_supply": "24",
+ "bill_number": "5421",
+ "bill_date": "2026-09-04",
+ "lines": [
+  {
+   "description": "Ball pen, box",
+   "hsn": "9608",
+   "quantity": "2",
+   "rate": "1048.81",
+   "discount": "25",
+   "taxable": "2072.62",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Carton box, large",
+   "hsn": "4819",
+   "quantity": "144",
+   "rate": "1034.37",
+   "discount": null,
+   "taxable": "148949.28",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Packing tape",
+   "hsn": "3919",
+   "quantity": "2",
+   "rate": "1372.77",
+   "discount": null,
+   "taxable": "2745.54",
+   "tax_rate": "18"
+  },
+  {
+   "description": "PVC pipe 2 in",
+   "hsn": "3917",
+   "quantity": "12",
+   "rate": "1198.58",
+   "discount": "25",
+   "taxable": "14357.96",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Plastic crate",
+   "hsn": "3923",
+   "quantity": "1",
+   "rate": "1696.22",
+   "discount": null,
+   "taxable": "1696.22",
+   "tax_rate": "18"
+  },
+  {
+   "description": "Tea leaves, 1 kg",
+   "hsn": "0902",
+   "quantity": "2.5",
+   "rate": "1973.66",
+   "discount": null,
+   "taxable": "4934.15",
+   "tax_rate": "5"
+  },
+  {
+   "description": "Cotton bedsheet",
+   "hsn": "6304",
+   "quantity": "60",
+   "rate": "1542.88",
+   "discount": null,
+   "taxable": "92572.80",
+   "tax_rate": "5"
+  }
+ ],
+ "taxable": "267328.57",
+ "cgst": null,
+ "sgst": null,
+ "igst": "16079.83",
+ "round_off": "-0.40",
+ "total": "283408.00"
+}
