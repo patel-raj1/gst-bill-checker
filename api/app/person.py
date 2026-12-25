@@ -17,6 +17,8 @@ log = logging.getLogger(__name__)
 def person_key(address: str) -> str:
     """The address itself is never stored, only a scrambled form that cannot be turned back without the server's secret."""
     ip = ipaddress.ip_address(address)
+    if ip.version == 6 and ip.ipv4_mapped:  # ::ffff:203.0.113.1 is only another way to write 203.0.113.1
+        ip = ip.ipv4_mapped
     if ip.version == 6:  # one home or phone gets a whole /64 block and can change inside it
         ip = ipaddress.ip_network((ip, 64), strict=False).network_address
     return hmac.new(settings.database_url.encode(), str(ip).encode(), hashlib.sha256).hexdigest()[:32]

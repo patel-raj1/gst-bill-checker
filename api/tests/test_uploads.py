@@ -9,6 +9,7 @@ from pypdf import PdfReader, PdfWriter
 
 from app.config import settings
 from app.main import app
+from app.person import person_key
 from app.reader.base import NotABill, ReaderUnavailable
 from app.reader.choose import get_reader
 from app.uploads import MAX_BYTES, BadFile, prepare
@@ -292,3 +293,9 @@ def test_pdf_with_an_extra_line_before_it():
     assert mime == "application/pdf" and content.startswith(b"%PDF-")
     with pytest.raises(BadFile):
         prepare(b"<html>%PDF-1.7 not really</html>")
+
+
+def test_an_ipv4_address_in_ipv6_form_is_the_same_person():
+    assert person_key("::ffff:203.0.113.1") == person_key("203.0.113.1")
+    assert person_key("::ffff:203.0.113.1") != person_key("::ffff:203.0.113.2")
+    assert person_key("2001:db8::1") == person_key("2001:db8::2")  # one home, one /64 block
