@@ -7,6 +7,7 @@ psycopg[binary]==3.3.10
 python-multipart==0.0.37
 pillow==13.0.0
 pypdf==7.4.2
+cryptography==51.0.1
 openpyxl==3.1.5
 fpdf2==2.9.0
 uharfbuzz==0.57.0

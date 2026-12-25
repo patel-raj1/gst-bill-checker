@@ -30,7 +30,7 @@ export function UploadBox() {
     onError: () => client.invalidateQueries({ queryKey: ["limits"] }),
   });
 
-  const usedUp = limits.data?.left_for_you === 0 ? "You have used your uploads for this copy of the demo." : limits.data?.left_today === 0 ? "The free AI limit for today is used up. Come back tomorrow." : "";
+  const usedUp = limits.data?.left_for_you === 0 ? "You have used your uploads for today." : limits.data?.left_today === 0 ? "The free AI limit for today is used up. Come back tomorrow." : "";
   const off = Boolean(usedUp) || upload.isPending;
   const message = refused || upload.error?.message;
 

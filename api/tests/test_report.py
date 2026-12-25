@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from pypdf import PdfReader
 
-from app.report import field_name, money, plain
+from app.report import field_name, history, money, plain
 from tests.conftest import new_visitor
 from tests.test_bills import bill_id
 from tests.test_uploads import pdf as pdf_file
@@ -54,7 +54,7 @@ def test_every_kind_of_correction(visitor):
     change(visitor, i, bill_date="2026-12-03", bill_number=None, cgst=None, **{"lines.0.quantity": "7", "lines.0.description": "Blue cloth"})
     visitor.delete(f"/api/bills/{i}/lines/1")
     _, text = report(visitor, i)
-    for words in ("02-12-2026 03-12-2026", "Item 1 quantity", "Item 2", "Removed", "Blue cloth"):
+    for words in ("02-12-2026 03-12-2026", "Item 1 quantity", "Removed item", "Poly-cotton lining, quantity 80, rate 62.5, amount 5,000.00", "Blue cloth"):
         assert words in text
 
 
@@ -118,3 +118,28 @@ def test_money(value, shown):
 def test_plain_numbers_and_field_names():
     assert [plain(Decimal(v)) for v in ("10.000", "100", "2.50", "0.00")] == ["10", "100", "2.5", "0"]
     assert [field_name(p) for p in ("total", "lines.0.taxable", "lines.2", "lines")] == ["Total", "Item 1 amount", "Item 3", "Items"]
+
+
+def test_history_names_each_item_as_it_is_numbered_now():
+    from app.models import Correction
+
+    def c(field, old, new):
+        return Correction(field=field, old_value=old, new_value=new)
+
+    rows = history([
+        c("lines.2.rate", "1", "2"),  # C, will be item 1
+        c("lines.0.rate", "3", "4"),  # A, removed later
+        c("lines.0", "A", None),
+        c("lines.1.rate", "2", "5"),  # C again, one place up
+        c("lines.2", None, "Added"),  # D
+        c("lines.0", "B", None),
+        c("total", "10.00", "20.00"),
+    ])
+    assert [row[0] for row in rows] == ["Item 1 rate", "Removed item rate", "Removed item", "Item 1 rate", "Item 2", "Removed item", "Total"]
+    assert rows[4] == ["Item 2", "-", "Added"]
+
+
+def test_an_added_item_is_in_the_history(visitor):
+    i = bill_id(visitor, "textiles")
+    visitor.post(f"/api/bills/{i}/lines")
+    assert "Item 3 - Added" in report(visitor, i)[1]

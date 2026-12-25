@@ -9,6 +9,7 @@ from pypdf import PdfReader, PdfWriter
 
 from app.config import settings
 from app.main import app
+from app.person import person_key
 from app.reader.base import NotABill, ReaderUnavailable
 from app.reader.choose import get_reader
 from app.uploads import MAX_BYTES, BadFile, prepare
@@ -125,7 +126,7 @@ def test_daily_limit_covers_all_visitors(visitor, monkeypatch):
     assert send(visitor, picture()).status_code == 201
     other = new_visitor()
     assert send(other, picture()).status_code == 429
-    assert other.get("/api/limits").json() == {"left_for_you": 3, "left_today": 0}
+    assert other.get("/api/limits").json()["left_today"] == 0
 
 
 def test_two_uploads_at_once_for_the_last_place(monkeypatch):
@@ -194,3 +195,107 @@ def test_large_png_is_refused_before_it_fills_the_memory():
     with pytest.raises(BadFile):
         prepare(picture("PNG", (6000, 5000)))
     assert prepare(picture("JPEG", (6000, 5000)))[1] == "image/jpeg"
+
+
+def test_trying_again_cannot_use_up_the_limit_for_everyone(visitor):
+    reader = use(ReaderUnavailable())
+    bill = send(visitor, picture()).json()
+    codes = [visitor.post(f"/api/bills/{bill['id']}/retry").status_code for _ in range(5)]
+    assert codes == [200, 200, 200, 429, 429]
+    assert reader.calls == 4
+    assert visitor.get("/api/limits").json() == {"left_for_you": 2, "left_today": 16}
+    typed = visitor.patch(f"/api/bills/{bill['id']}", json={"changes": {"supplier_name": "Typed"}})
+    assert typed.status_code == 200
+
+
+def test_a_new_copy_does_not_give_new_uploads():
+    use(good_bill())
+    assert [send(new_visitor(), picture()).status_code for _ in range(4)] == [201, 201, 201, 429]
+
+
+def test_people_at_other_addresses_have_their_own_uploads(monkeypatch):
+    monkeypatch.setattr(settings, "client_ip_header", "CF-Connecting-IP")
+    use(good_bill())
+
+    def one_upload(address):
+        v = new_visitor()
+        if address:
+            v.headers["CF-Connecting-IP"] = address
+        return send(v, picture()).status_code
+
+    assert [one_upload("203.0.113.5") for _ in range(4)] == [201, 201, 201, 429]
+    assert one_upload("203.0.113.6") == 201
+    assert [one_upload(f"2001:db8:1:1::{n}") for n in range(1, 5)] == [201, 201, 201, 429]  # one phone, changing addresses
+    assert one_upload("2001:db8:1:2::1") == 201
+    assert [one_upload(None) for _ in range(4)] == [201] * 4  # no address: counted per copy, nobody is locked out by others
+
+
+def test_the_address_is_not_stored_and_is_forgotten_after_the_day(visitor, db):
+    from datetime import timedelta
+
+    from sqlalchemy import select
+
+    from app.models import PersonUsage
+
+    use(good_bill())
+    send(visitor, picture())
+    row = db.scalars(select(PersonUsage)).one()
+    assert "203.0.113.1" not in row.person and row.uploads == 1
+    row.day -= timedelta(days=1)
+    db.commit()
+    new_visitor()
+    db.expire_all()
+    assert db.scalars(select(PersonUsage)).all() == []
+
+
+def test_a_large_upload_without_a_size_is_stopped_early(visitor):
+    sent = 0
+
+    def body():
+        nonlocal sent
+        yield b'--a\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\n\r\n'
+        for _ in range(60):
+            sent += 1
+            yield b"x" * 1024 * 1024
+
+    r = visitor.post("/api/bills", content=body(), headers={"Content-Type": "multipart/form-data; boundary=a"})
+    assert (r.status_code, r.json()["detail"]) == (413, "This file is larger than 5 MB")
+
+
+def test_phone_photo_with_a_second_picture_inside():
+    out, photo = io.BytesIO(), Image.new("RGB", (800, 1000), "white")
+    photo.save(out, "MPO", save_all=True, append_images=[photo.copy()])
+    content, mime = prepare(out.getvalue())
+    assert (mime, Image.open(io.BytesIO(content)).format) == ("image/jpeg", "JPEG")
+
+
+@pytest.mark.parametrize("size", [(100, 100), (4000, 3000)])
+def test_16_bit_grey_picture_keeps_its_shades(size):
+    out = io.BytesIO()
+    Image.new("I;16", size, 30000).save(out, "PNG")
+    shade = Image.open(io.BytesIO(prepare(out.getvalue())[0])).getpixel((50, 50))[0]
+    assert 110 < shade < 124
+
+
+@pytest.mark.parametrize("algorithm", ["RC4-128", "AES-256"])
+def test_pdf_that_only_restricts_printing_is_accepted_and_unlocked(algorithm):
+    writer = PdfWriter()
+    writer.add_blank_page(300, 400)
+    writer.encrypt("", "owner", algorithm=algorithm)
+    out = io.BytesIO()
+    writer.write(out)
+    saved = PdfReader(io.BytesIO(prepare(out.getvalue())[0]))
+    assert (saved.is_encrypted, len(saved.pages)) == (False, 1)
+
+
+def test_pdf_with_an_extra_line_before_it():
+    content, mime = prepare(b"\r\n" + pdf())
+    assert mime == "application/pdf" and content.startswith(b"%PDF-")
+    with pytest.raises(BadFile):
+        prepare(b"<html>%PDF-1.7 not really</html>")
+
+
+def test_an_ipv4_address_in_ipv6_form_is_the_same_person():
+    assert person_key("::ffff:203.0.113.1") == person_key("203.0.113.1")
+    assert person_key("::ffff:203.0.113.1") != person_key("::ffff:203.0.113.2")
+    assert person_key("2001:db8::1") == person_key("2001:db8::2")  # one home, one /64 block

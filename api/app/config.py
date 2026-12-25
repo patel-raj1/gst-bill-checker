@@ -11,7 +11,9 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
 
     daily_upload_limit: int = 20
-    workspace_upload_limit: int = 3
+    person_upload_limit: int = 3  # for one person on one day
+    person_retry_limit: int = 3
+    client_ip_header: str = ""  # behind a host's proxy: the header it puts the visitor's address in
 
 
 settings = Settings()
