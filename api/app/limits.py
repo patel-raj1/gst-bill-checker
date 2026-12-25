@@ -2,12 +2,12 @@
 
 from datetime import date
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.models import DailyUsage, Workspace
+from app.models import DailyUsage, PersonUsage
 
 
 class LimitReached(Exception):
@@ -30,22 +30,39 @@ def take_ai_call(db: Session, today: date) -> None:
         raise LimitReached("The free AI limit for today is used up. The sample bills still work, or come back tomorrow.")
 
 
-def take_upload(db: Session, workspace: Workspace, today: date) -> None:
+def _take_own(db: Session, person: str, today: date, kind: str, limit: int, message: str) -> None:
+    column = getattr(PersonUsage, kind)
     taken = db.scalar(
-        update(Workspace)
-        .where(Workspace.id == workspace.id, Workspace.uploads < settings.workspace_upload_limit)
-        .values(uploads=Workspace.uploads + 1)
-        .returning(Workspace.uploads)
-        .execution_options(synchronize_session=False)
+        insert(PersonUsage)
+        .values(day=today, person=person, **{kind: 1})
+        .on_conflict_do_update(index_elements=[PersonUsage.day, PersonUsage.person], set_={kind: column + 1}, where=column < limit)
+        .returning(column)
     )
-    if taken is None:
-        raise LimitReached(f"You have used your {settings.workspace_upload_limit} uploads. The sample bills still work.")
+    if taken is None or limit < 1:
+        raise LimitReached(message)
+
+
+def take_upload(db: Session, person: str, today: date) -> None:
+    limit = settings.person_upload_limit
+    _take_own(db, person, today, "uploads", limit, f"You have used your {limit} uploads for today. The sample bills still work.")
     take_ai_call(db, today)
 
 
-def left(db: Session, workspace: Workspace, today: date) -> dict[str, int]:
+def take_retry(db: Session, person: str, today: date) -> None:
+    limit = settings.person_retry_limit
+    _take_own(db, person, today, "retries", limit, f"You have used your {limit} extra tries for today. You can still type the bill in.")
+    take_ai_call(db, today)
+
+
+def forget_people(db: Session, today: date) -> None:
+    db.execute(delete(PersonUsage).where(PersonUsage.day < today))
+    db.commit()
+
+
+def left(db: Session, person: str, today: date) -> dict[str, int]:
     used = db.scalar(select(DailyUsage.used).where(DailyUsage.day == today)) or 0
+    mine = db.scalar(select(PersonUsage.uploads).where(PersonUsage.day == today, PersonUsage.person == person)) or 0
     return {
-        "left_for_you": max(0, settings.workspace_upload_limit - workspace.uploads),
+        "left_for_you": max(0, settings.person_upload_limit - mine),
         "left_today": max(0, settings.daily_upload_limit - used),
     }

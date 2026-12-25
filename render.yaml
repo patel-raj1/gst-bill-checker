@@ -16,5 +16,7 @@ services:
         sync: false
       - key: GEMINI_API_KEY # free key from Google AI Studio
         sync: false
+      - key: CLIENT_IP_HEADER # Cloudflare, in front of Render, puts the visitor's address here
+        value: CF-Connecting-IP
       - key: WEB_ORIGIN # the Vercel address, without a slash at the end
         sync: false

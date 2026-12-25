@@ -81,7 +81,7 @@ def test_unequal_halves():
 
 
 def test_no_buyer_gstin():
-    assert list(problems(good_bill(buyer_gstin=None))) == [("place_of_supply", "warning")]
+    assert set(problems(good_bill(buyer_gstin=None))) == {("buyer_gstin", "warning"), ("place_of_supply", "warning")}
 
 
 def test_old_rate():
@@ -188,3 +188,40 @@ def test_a_value_that_was_not_understood_is_flagged_until_it_is_filled():
     unread = {"round_off": "about 1"}
     assert problems(good_bill(unread=unread))[("round_off", "warning")] == 'The bill shows "about 1", which was not understood'
     assert problems(good_bill(unread=unread, round_off=D("0"))) == {}
+
+
+def test_a_large_round_off_does_not_hide_a_wrong_total():
+    assert list(problems(good_bill(round_off=D("450"), total=D("10950")))) == [("round_off", "error")]
+    assert list(problems(good_bill(round_off=D("-450"), total=D("10050")))) == [("round_off", "error")]
+    assert problems(good_bill(round_off=D("-1"), total=D("10499"))) == {}
+
+
+def test_a_duplicate_is_found_without_a_date():
+    seen, no_date = {duplicate_key(good_bill())}, good_bill(bill_date=None)
+    assert "year was not compared" in problems(no_date, seen)[("bill_number", "error")]
+    assert "year was not compared" in problems(good_bill(), {duplicate_key(no_date)})[("bill_number", "error")]
+    assert ("bill_number", "error") not in problems(good_bill(bill_number="INV-002", bill_date=None), seen)
+
+
+def test_bill_numbers_in_indian_letters_are_compared():
+    key = lambda number: duplicate_key(good_bill(bill_number=number))  # noqa: E731
+    assert key("बिल १२") == key("बिल-12")
+    assert key("बिल 12") != key("बोल 12")
+    assert key("બિલ") is not None
+
+
+def test_a_credit_note_is_not_passed_as_a_bill():
+    bill = good_bill(line=dict(quantity=D(-10), taxable=D(-10000)), taxable=D(-10000), cgst=D(-250), sgst=D(-250), total=D(-10500))
+    found = problems(bill)
+    assert "credit note" in found[("total", "error")]
+    assert ("lines.0.quantity", "error") in found
+
+
+def test_a_zero_bill_and_a_negative_discount():
+    zero = good_bill(line=dict(quantity=D(0), rate=D(0), taxable=D(0)), taxable=D(0), cgst=D(0), sgst=D(0), total=D(0))
+    assert list(problems(zero)) == [("total", "error")]
+    assert list(problems(good_bill(line=dict(rate=D(900), discount=D(-1000))))) == [("lines.0.discount", "error")]
+
+
+def test_supplier_and_buyer_cannot_be_the_same():
+    assert list(problems(good_bill(buyer_gstin="24abcde1234f1z6"))) == [("buyer_gstin", "error")]

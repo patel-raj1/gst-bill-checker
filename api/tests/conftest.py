@@ -27,7 +27,7 @@ def empty_tables(tables):
     yield
     app.dependency_overrides.clear()
     with engine.begin() as c:
-        c.execute(text("DELETE FROM workspace; DELETE FROM daily_usage"))
+        c.execute(text("DELETE FROM workspace; DELETE FROM daily_usage; DELETE FROM person_usage"))
 
 
 @pytest.fixture
@@ -48,6 +48,6 @@ def visitor(client):
 
 
 def new_visitor() -> TestClient:
-    c = TestClient(app)
+    c = TestClient(app, client=("203.0.113.1", 50000))  # a real-looking address, the same for every test visitor
     c.headers["X-Workspace"] = c.post("/api/workspaces").json()["token"]
     return c

@@ -7,6 +7,15 @@ from typing import Any
 
 from app.checks.gstin import STATE_CODES, clean_gstin
 
+JOINERS = "\u200c\u200d"
+
+
+def one_line(text: str) -> str:
+    """Line breaks, tabs and special spaces become one space; other hidden characters go. The joiners that shape Indian letters stay."""
+    text = re.sub(r"\s+", " ", text)
+    text = "".join(c for c in text if c.isprintable() or c in JOINERS)
+    return re.sub(f"(?<![\u0900-\u0dff])[{JOINERS}]+", "", text).strip()
+
 
 class BadValue(Exception):
     def __init__(self, message: str):
@@ -27,7 +36,10 @@ def _number(places: int, largest: int, ending: str = r"/-|/=|inr"):
     """Reads numbers the way Indian bills print them: Rs. 1,250/-  .50  (-)0.40  (0.40)  and, with their own ending, 5 kg or 18%."""
 
     def clean(value: str) -> Decimal:
-        plain = re.sub(r"^(rs\.?|inr|₹)|[,\s]", "", value.strip(), flags=re.IGNORECASE)
+        plain = re.sub(r"^(rs\.?|inr|₹)|\s", "", value.strip(), flags=re.IGNORECASE)
+        if "," in plain.partition(".")[2] or "," in plain and not re.search(r"(^|[^0-9.,])[0-9]{1,3}(,[0-9]{2,3})*,[0-9]{3}(?![0-9,])", plain):
+            raise BadValue("Check the commas. Type a number like 1,250.50")  # 1.250,50 must not become 1.25
+        plain = plain.replace(",", "")
         plain = re.sub(rf"({ending})$", "", plain, flags=re.IGNORECASE)
         plain = re.sub(r"^\(-\)", "-", plain)
         plain = re.sub(r"^\(([0-9.]+)\)$", r"-\1", plain)
@@ -62,7 +74,8 @@ def _gstin(value: str) -> str:
 
 
 _money = _number(2, 10**11)
-_UNIT = r"/-|/?[a-z]{1,10}\.?"  # 10 Nos, 2.5 kg, 84.00/kg
+_MANY = r"k|lakhs?|lacs?|cr|crores?|thousand|hundred|million|mn|billion|bn"  # these change the amount, so they are not units
+_UNIT = rf"/-|/?(?!(?:{_MANY})\.?$)[a-z]{{1,10}}\.?"  # 10 Nos, 2.5 kg, 84.00/kg
 
 BILL_FIELDS = {
     "supplier_name": _text(200),
@@ -91,5 +104,5 @@ LINE_FIELDS = {
 
 def clean_value(cleaner, value: str | None) -> Any:
     """None for an empty field, a clean value, or BadValue with words for the person."""
-    text = "".join(c for c in value or "" if c.isprintable()).strip()
+    text = one_line(value or "")
     return cleaner(text) if text else None

@@ -267,3 +267,36 @@ test("an old tab says so and shows the latest bill", async () => {
   expect(screen.queryByRole("group", { name: "Item 1" })).not.toBeInTheDocument();
   expect(screen.getByRole("alert")).toHaveTextContent(words); // the field is gone, the message is not
 });
+
+describe("leaving a bill", () => {
+  const refused = { status: 422, body: { detail: { field: "round_off", message: "Type a number" } } };
+
+  async function typeRoundOff(value: string) {
+    await userEvent.type(await screen.findByLabelText("Round off"), value);
+    await userEvent.click(screen.getByRole("link", { name: "All bills" }));
+  }
+
+  test("a refused value is not lost without asking", async () => {
+    const ask = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    withImage({ "GET /bills/7": { body: aBill() }, "PATCH /bills/7": refused });
+    const router = open("/bills/7");
+    await typeRoundOff("12x");
+    await waitFor(() => expect(ask).toHaveBeenCalledWith("Your change to the round off is not saved. Leave this bill and lose it?"));
+    expect(router.state.location.pathname).toBe("/bills/7");
+    expect(screen.getByLabelText("Round off")).toHaveValue("12x");
+    await userEvent.click(screen.getByRole("link", { name: "All bills" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/bills"));
+    ask.mockRestore();
+  });
+
+  test("a good value is saved first and nothing is asked", async () => {
+    const ask = vi.spyOn(window, "confirm");
+    const calls = withImage({ "GET /bills/7": { body: aBill() }, "PATCH /bills/7": { body: aBill({}, { round_off: "0.40" }) } });
+    const router = open("/bills/7");
+    await typeRoundOff("0.40");
+    await waitFor(() => expect(router.state.location.pathname).toBe("/bills"));
+    expect(calls.some((c) => c.method === "PATCH")).toBe(true);
+    expect(ask).not.toHaveBeenCalled();
+    ask.mockRestore();
+  });
+});

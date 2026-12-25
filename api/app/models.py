@@ -25,7 +25,6 @@ class Workspace(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     token: Mapped[str] = mapped_column(unique=True)
-    uploads: Mapped[int] = mapped_column(default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
 
 
@@ -87,6 +86,19 @@ class Correction(Base):
     old_value: Mapped[str | None]
     new_value: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PersonUsage(Base):
+    """What one person used on one day. The name is scrambled, see person.py, and is deleted after the day."""
+
+    __tablename__ = "person_usage"
+    __table_args__ = (UniqueConstraint("day", "person"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    day: Mapped[date]
+    person: Mapped[str]
+    uploads: Mapped[int] = mapped_column(default=0, server_default="0")
+    retries: Mapped[int] = mapped_column(default=0, server_default="0")
 
 
 class DailyUsage(Base):

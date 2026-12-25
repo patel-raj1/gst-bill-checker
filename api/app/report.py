@@ -13,6 +13,7 @@ from pypdf import PdfReader, PdfWriter
 
 from app.models import Bill, Correction
 from app.schemas import Problem
+from app.values import one_line
 
 FONTS = Path(__file__).parent / "fonts"
 LONGEST = 300  # letters in one table cell, so that a row always fits on a page
@@ -34,6 +35,42 @@ LINE_NAMES = {
 }
 DETAILS = ("supplier_name", "supplier_gstin", "bill_number", "bill_date", "buyer_gstin", "place_of_supply")
 TOTALS = ("taxable", "cgst", "sgst", "igst", "round_off", "total")
+
+
+ADDED = "Added"
+
+
+def describe(line) -> str:
+    """One removed item in words, so the report still says what it was."""
+    parts = [f"{LINE_NAMES[name]} {shown}" for name, shown in (("quantity", plain(line.quantity)), ("rate", plain(line.rate)), ("taxable", money(line.taxable))) if shown]
+    return ", ".join([line.description or "Item without a name", *parts])
+
+
+def history(corrections: list[Correction]) -> list[list[str]]:
+    """Items are saved by position, and positions move when an item is removed. So this names each item as it is numbered now."""
+    rows = []
+    removed_later: list[int] = []  # positions, the latest removal first
+    for c in reversed(corrections):
+        parts = c.field.split(".")
+        if parts[0] != "lines":
+            rows.append([field_name(c.field), corrected(c.field, c.old_value), corrected(c.field, c.new_value)])
+            continue
+        at, is_removal = int(parts[1]), len(parts) == 2 and c.new_value is None
+        now: int | None = None if is_removal else at
+        for gone in reversed(removed_later):  # in the order they happened
+            if now is None or gone == now:
+                now = None
+                break
+            now -= gone < now
+        where = "Removed item" if now is None else f"Item {now + 1}"
+        if is_removal:
+            rows.append(["Removed item", text_of(c.old_value), "Removed"])
+            removed_later.append(at)
+        elif len(parts) == 2:
+            rows.append([where, "-", ADDED])
+        else:
+            rows.append([f"{where} {LINE_NAMES.get(parts[2], parts[2])}", corrected(c.field, c.old_value), corrected(c.field, c.new_value)])
+    return rows[::-1]
 
 
 def field_name(path: str) -> str:
@@ -72,7 +109,7 @@ def text_of(value) -> str:
         return money(value)
     if isinstance(value, date):
         return value.strftime("%d-%m-%Y")
-    clean = "".join(c if c.isprintable() else " " for c in str(value))
+    clean = one_line(str(value))
     return clean if len(clean) <= LONGEST else clean[: LONGEST - 3] + "..."
 
 
@@ -155,11 +192,7 @@ def build_report(bill: Bill, problems: list[Problem], corrections: list[Correcti
 
     _heading(pdf, "Corrections made by a person")
     if corrections:
-        rows = []
-        for c in corrections:
-            removed = c.field.startswith("lines.") and c.field.count(".") == 1
-            rows.append([field_name(c.field), corrected(c.field, c.old_value) if not removed else text_of(c.old_value), "Removed" if removed else corrected(c.field, c.new_value)])
-        _table(pdf, ["Where", "Before", "After"], rows, (30, 35, 35), "LLL")
+        _table(pdf, ["Where", "Before", "After"], history(corrections), (30, 35, 35), "LLL")
     else:
         _say(pdf, "None.", 10, INK)
 

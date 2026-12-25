@@ -2,8 +2,9 @@ import hashlib
 import json
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, UploadFile
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,14 +12,15 @@ from sqlalchemy.orm import Session
 from app.checks.bill import duplicate_key, run_checks
 from app.db import get_db
 from app.export import build_workbook
-from app.limits import LimitReached, left, take_ai_call, take_upload
+from app.limits import LimitReached, left, take_retry, take_upload
 from app.models import Bill, BillLine, Correction, Workspace
+from app.person import current_person
 from app.reader.base import NotABill, Reader, ReaderUnavailable
 from app.reader.choose import get_reader
-from app.report import build_report
+from app.report import ADDED, build_report, describe
 from app.schemas import BillData, Problem
 from app.uploads import MAX_BYTES, BadFile, prepare
-from app.values import BILL_FIELDS, LINE_FIELDS, BadValue, clean_value
+from app.values import BILL_FIELDS, LINE_FIELDS, BadValue, clean_value, one_line
 from app.workspaces import SAMPLES, current_workspace, fill
 
 router = APIRouter(prefix="/api/bills")
@@ -27,6 +29,7 @@ extras = APIRouter(prefix="/api")
 INDIA = timezone(timedelta(hours=5, minutes=30))
 SAMPLE_DAY = date(2026, 12, 23)  # samples are always checked as of this day, so the demo never grows old
 MAX_LINES = 100
+BillId = Annotated[int, Path(ge=1, le=2**31 - 1)]  # what the database can hold
 
 
 class BillRow(BaseModel):
@@ -155,10 +158,11 @@ def upload(
     workspace: Workspace = Depends(current_workspace),
     db: Session = Depends(get_db),
     reader: Reader = Depends(get_reader),
+    person: str = Depends(current_person),
 ) -> BillOut:
     try:
         content, mime = prepare(file.file.read(MAX_BYTES + 1))
-        take_upload(db, workspace, today())
+        take_upload(db, person, today())
     except BadFile as e:
         raise HTTPException(400, e.message) from None
     except LimitReached as e:
@@ -171,16 +175,17 @@ def upload(
 
 @router.post("/{bill_id}/retry")
 def retry(
-    bill_id: int,
+    bill_id: BillId,
     workspace: Workspace = Depends(current_workspace),
     db: Session = Depends(get_db),
     reader: Reader = Depends(get_reader),
+    person: str = Depends(current_person),
 ) -> BillOut:
     bill = find(db, workspace, bill_id)
     if bill.status != "unreadable":
         raise HTTPException(409, "This bill has already been read")
     try:
-        take_ai_call(db, today())
+        take_retry(db, person, today())
     except LimitReached as e:
         raise HTTPException(429, e.message) from None
     content, mime = bill.image, bill.image_type
@@ -212,7 +217,7 @@ def read_into(db: Session, workspace: Workspace, bill_id: int, reader: Reader, c
 
 
 @router.get("/{bill_id}")
-def get_bill(bill_id: int, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def get_bill(bill_id: BillId, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     return show(db, workspace, find(db, workspace, bill_id))
 
 
@@ -221,13 +226,13 @@ def original_of(bill: Bill) -> bytes | None:
 
 
 @router.get("/{bill_id}/image")
-def get_image(bill_id: int, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> Response:
+def get_image(bill_id: BillId, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> Response:
     bill = find(db, workspace, bill_id)
     return Response(original_of(bill), media_type=bill.image_type, headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600"})
 
 
 @router.get("/{bill_id}/report.pdf")
-def get_report(bill_id: int, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> Response:
+def get_report(bill_id: BillId, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> Response:
     bill = find(db, workspace, bill_id)
     if bill.status == "unreadable":
         raise HTTPException(409, "This bill has not been read yet")
@@ -256,7 +261,7 @@ def locate(bill: Bill, path: str):
 
 
 @router.patch("/{bill_id}")
-def change_bill(bill_id: int, body: Changes, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def change_bill(bill_id: BillId, body: Changes, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     bill = find_to_change(db, workspace, bill_id)
     must_be_open(bill)
     must_be_current(bill, version)
@@ -278,12 +283,13 @@ def change_bill(bill_id: int, body: Changes, version: str | None = Version, work
 
 
 @router.post("/{bill_id}/lines")
-def add_line(bill_id: int, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def add_line(bill_id: BillId, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     bill = find_to_change(db, workspace, bill_id)
     must_be_open(bill)
     must_be_current(bill, version)
     if len(bill.lines) >= MAX_LINES:
         raise HTTPException(409, f"A bill can have at most {MAX_LINES} items here")
+    db.add(Correction(bill_id=bill.id, field=f"lines.{len(bill.lines)}", old_value=None, new_value=ADDED))
     bill.lines.append(BillLine(unread={}))
     if bill.status == "unreadable":
         bill.status = "needs_review"
@@ -292,20 +298,20 @@ def add_line(bill_id: int, version: str | None = Version, workspace: Workspace =
 
 
 @router.delete("/{bill_id}/lines/{index}")
-def remove_line(bill_id: int, index: int, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def remove_line(bill_id: BillId, index: int, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     bill = find_to_change(db, workspace, bill_id)
     must_be_open(bill)
     must_be_current(bill, version)
     if not 0 <= index < len(bill.lines):
         raise HTTPException(404, "Item not found")
     removed = bill.lines.pop(index)
-    db.add(Correction(bill_id=bill.id, field=f"lines.{index}", old_value=removed.description, new_value=None))
+    db.add(Correction(bill_id=bill.id, field=f"lines.{index}", old_value=describe(removed), new_value=None))
     db.commit()
     return show(db, workspace, bill)
 
 
 @router.post("/{bill_id}/approve")
-def approve(bill_id: int, body: Approval, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def approve(bill_id: BillId, body: Approval, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     bill = find_to_change(db, workspace, bill_id)
     if bill.status == "approved":
         return show(db, workspace, bill)
@@ -314,7 +320,7 @@ def approve(bill_id: int, body: Approval, version: str | None = Version, workspa
     if bill.status == "unreadable":
         raise HTTPException(409, "This bill has not been read yet")
     has_error = any(p.level == "error" for p in problems_of(bill, bills_of(db, workspace)))
-    reason = "".join(c for c in body.reason or "" if c.isprintable()).strip()[:500]
+    reason = one_line(body.reason or "")[:500]
     if has_error and not reason:
         raise HTTPException(409, "This bill still has an error. Fix it, or write why you approve it anyway.")
     bill.status, bill.approve_reason = "approved", reason or None
@@ -323,7 +329,7 @@ def approve(bill_id: int, body: Approval, version: str | None = Version, workspa
 
 
 @router.post("/{bill_id}/reject")
-def reject(bill_id: int, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
+def reject(bill_id: BillId, version: str | None = Version, workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> BillOut:
     bill = find_to_change(db, workspace, bill_id)
     if bill.status != "rejected":
         must_be_open(bill)
@@ -334,8 +340,8 @@ def reject(bill_id: int, version: str | None = Version, workspace: Workspace = D
 
 
 @extras.get("/limits")
-def limits(workspace: Workspace = Depends(current_workspace), db: Session = Depends(get_db)) -> dict[str, int]:
-    return left(db, workspace, today())
+def limits(person: str = Depends(current_person), db: Session = Depends(get_db)) -> dict[str, int]:
+    return left(db, person, today())
 
 
 @extras.get("/export.xlsx")

@@ -48,7 +48,7 @@ export function Home() {
 
       <div className="mx-auto max-w-[84rem] px-4 py-12 sm:px-8">
         <UploadBox />
-        <p className="mt-6 max-w-[70ch] text-soft">Your copy of the demo is private to this browser. It stops working after 24 hours and is then deleted. This is a demo, not tax advice.</p>
+        <p className="mt-6 max-w-[70ch] text-soft">Your copy of the demo is private to this browser. It stops working after 24 hours and is then deleted. To limit uploads, a scrambled form of your network address is kept for the day. This is a demo, not tax advice.</p>
       </div>
     </>
   );

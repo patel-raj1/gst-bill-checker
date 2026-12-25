@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from app.reader.base import NotABill, ReaderUnavailable
 from app.schemas import BillData, BillLine
-from app.values import BILL_FIELDS, LINE_FIELDS, BadValue, clean_value
+from app.values import BILL_FIELDS, LINE_FIELDS, BadValue, clean_value, one_line
 
 log = logging.getLogger(__name__)
 
@@ -120,5 +120,5 @@ def _understand(cleaners: dict, read: BaseModel) -> dict[str, Any]:
         try:
             values[name] = clean_value(clean, text)
         except BadValue:
-            values["unread"][name] = "".join(c for c in text if c.isprintable())[:60]
+            values["unread"][name] = one_line(text)[:60]
     return values

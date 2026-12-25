@@ -31,6 +31,10 @@ The AI is only allowed to copy what is printed. It never decides whether a bill 
 | Same supplier, bill number and financial year as another bill | Error |
 | Tax rate allowed on the bill's own date | Warning |
 | Date missing, in the future or in an earlier financial year | Warning |
+| Round off of more than 1 rupee | Error |
+| Amounts below zero, or a total of zero | Error |
+| Supplier and buyer with the same GST number | Error |
+| Buyer's GST number missing | Warning |
 
 A bill with an open error can still be approved, but only with a written reason, which goes into the Excel file and the PDF report.
 
@@ -51,6 +55,7 @@ On 23 December 2026, `gemini-3.5-flash-lite` read 1,774 of 1,775 values correctl
 - **Problems are worked out on every read, not stored.** Whether a bill is a duplicate depends on the other bills, so a stored answer would go out of date.
 - **An old browser tab cannot change the wrong item.** Every change says which version of the bill it was made on. If the bill has changed since, nothing is saved and the tab shows the latest version.
 - **Limits are single database statements.** Two people cannot take the last free AI call of the day at the same time. There is a test that tries.
+- **Each person gets 3 uploads and 3 extra tries a day**, even with a new copy of the demo. The server recognises a network address for one day, but stores only a scrambled form of it. People who share one address, such as an office, share these uploads.
 - **Uploads are checked by content, not by name.** Pictures are saved again upright and without the phone's hidden details, such as location.
 - **Every visitor gets a private copy** with a random key. It stops working after 24 hours and is deleted when the next visitor arrives.
 - **The AI sits behind one method**, `read(content, mime)`. Tests and the sample bills never call the real service.
@@ -58,7 +63,7 @@ On 23 December 2026, `gemini-3.5-flash-lite` read 1,774 of 1,775 values correctl
 ## Limits
 
 - A correct check digit does not prove that a GST number is registered. That needs the government portal.
-- Cess, reverse charge, credit notes, exports, supplies to special economic zones and bills in foreign currency are not supported.
+- Cess, reverse charge, credit notes (they are flagged), exports, supplies to special economic zones and bills in foreign currency are not supported.
 - When a bill has several tax rates and a discount or charge on the whole bill, the tax amount is not checked.
 - It does not check whether an item has the right tax rate, only whether the rate exists on that date.
 - Uploads go to Google's free AI service, which may use them to improve its products. Do not upload private bills.

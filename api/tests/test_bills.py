@@ -213,3 +213,39 @@ def test_a_double_click_on_approve_is_not_an_error(visitor):
     i = bill_id(visitor, "textiles")
     seen = {"version": visitor.get(f"/api/bills/{i}").json()["version"]}
     assert [visitor.post(f"/api/bills/{i}/approve", params=seen, json={}).status_code for _ in range(2)] == [200, 200]
+
+
+@pytest.mark.parametrize("i", ["0", "-1", "99999999999999999999"])
+def test_an_impossible_bill_number_in_the_address(visitor, i):
+    assert visitor.get(f"/api/bills/{i}").status_code == 422
+
+
+@pytest.mark.parametrize("typed", ["1.250,50", "1,2,3", "12,34", "1,250,50", "1,250.50,1"])
+def test_odd_commas_are_refused(visitor, typed):
+    r = visitor.patch(f"/api/bills/{bill_id(visitor, 'textiles')}", json={"changes": {"total": typed}})
+    assert r.status_code == 422
+    assert "commas" in r.json()["detail"]["message"]
+
+
+@pytest.mark.parametrize("typed,saved", [("12,34,567.50", "1234567.50"), ("1,234,567", "1234567.00"), ("(1,250.00)", "-1250.00"), ("Rs. 1,250/-", "1250.00")])
+def test_good_commas_are_accepted(visitor, typed, saved):
+    r = visitor.patch(f"/api/bills/{bill_id(visitor, 'textiles')}", json={"changes": {"total": typed}})
+    assert r.json()["data"]["total"] == saved
+
+
+@pytest.mark.parametrize("typed,code", [("100k", 422), ("2 lakh", 422), ("1.5 Cr.", 422), ("100 kg", 200), ("5 cm", 200), ("10 m", 200), ("84/ltr", 200)])
+def test_words_that_change_the_amount_are_not_units(visitor, typed, code):
+    r = visitor.patch(f"/api/bills/{bill_id(visitor, 'textiles')}", json={"changes": {"lines.0.rate": typed}})
+    assert r.status_code == code
+
+
+@pytest.mark.parametrize("typed,saved", [("Cotton\ncloth", "Cotton cloth"), ("Shree\u00a0Demo", "Shree Demo"), ("A \r\n\t B", "A B"), ("क्\u200dष", "क्\u200dष"), ("AB\u200dC\u200b", "ABC")])
+def test_words_stay_apart_and_indian_letters_stay_joined(visitor, typed, saved):
+    r = visitor.patch(f"/api/bills/{bill_id(visitor, 'textiles')}", json={"changes": {"supplier_name": typed}})
+    assert r.json()["data"]["supplier_name"] == saved
+
+
+def test_clearing_the_date_does_not_hide_a_duplicate(visitor):
+    i = bill_id(visitor, "entered-twice")
+    visitor.patch(f"/api/bills/{i}", json={"changes": {"bill_date": None}})
+    assert visitor.post(f"/api/bills/{i}/approve", json={}).status_code == 409

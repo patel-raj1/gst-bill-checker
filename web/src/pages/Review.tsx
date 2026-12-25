@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
-import { useParams } from "react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useBlocker, useParams } from "react-router";
 
 import { api, ApiError } from "../api";
 import { ApproveBar } from "../components/ApproveBar";
@@ -99,6 +99,31 @@ function Desk({ id, bill, removed }: { id: string; bill: Bill; removed: () => vo
     setBlocked(first ? `Your change to the ${name(first)} is not saved. Correct it, or press Escape in the field to undo it.` : "");
     return first ? null : (client.getQueryData<Bill>(["bill", id]) ?? bill);
   }
+  // Leaving the page would throw away a value that was refused. A value still on its way is given a moment to be saved first.
+  const leaving = useBlocker(useCallback(() => notSaved.current.size > 0, []));
+  useEffect(() => {
+    if (leaving.state !== "blocked") return;
+    let stay = false;
+    void Promise.race([Promise.allSettled([...saving.current]), new Promise((done) => setTimeout(done, 3000))])
+      .then(() => new Promise((done) => setTimeout(done))) // lets each field note that it was saved
+      .then(() => {
+        if (stay) return;
+        const [first] = notSaved.current;
+        if (!first || saving.current.size > 0 || window.confirm(`Your change to the ${name(first)} is not saved. Leave this bill and lose it?`)) leaving.proceed();
+        else leaving.reset();
+      });
+    return () => {
+      stay = true;
+    };
+  }, [leaving]);
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (notSaved.current.size > 0) e.preventDefault(); // the browser asks in its own words
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+
   /** Also shown at the bottom, because the field it belongs to may be gone from the latest version. */
   const outdated = change.error instanceof ApiError && change.error.status === 409 ? change.error : null;
   const next = all.data?.find((b) => b.id !== bill.id && b.status === "needs_review")?.id ?? null;
@@ -165,8 +190,8 @@ const fileName = (text: string) => text.replace(/[^\p{L}\p{N}]+/gu, "-").replace
 
 const NAMES: Record<string, string> = {
   supplier_name: "supplier", supplier_gstin: "supplier's GST number", buyer_gstin: "buyer's GST number", place_of_supply: "customer's state",
-  bill_number: "bill number", bill_date: "bill date", lines: "items", taxable: "taxable amount", cgst: "CGST", sgst: "SGST", igst: "IGST", total: "total",
-  quantity: "quantity", rate: "rate", tax_rate: "GST %",
+  bill_number: "bill number", bill_date: "bill date", lines: "items", taxable: "taxable amount", cgst: "CGST", sgst: "SGST", igst: "IGST", round_off: "round off", total: "total",
+  description: "name", hsn: "HSN", quantity: "quantity", rate: "rate", discount: "discount", tax_rate: "GST %",
 };
 
 function name(field: string): string {
