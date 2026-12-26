@@ -16,14 +16,44 @@ test("each bill shows its status and number of problems", async () => {
   expect(screen.getByText("Could not read")).toBeInTheDocument();
 });
 
-test("a sleeping server is explained after 3 seconds", async () => {
+test("a long wait shows only the loader", async () => {
   vi.useFakeTimers();
   fakeApi({ "GET /bills": new Promise<never>(() => {}) });
   open("/bills");
-  const words = "Waking up the free server. This can take up to a minute.";
-  expect(screen.queryByText(words)).not.toBeInTheDocument();
-  await act(() => vi.advanceTimersByTimeAsync(3100));
-  expect(screen.getByText(words)).toBeInTheDocument();
+  expect(screen.getByRole("status")).toHaveTextContent("Getting the bills");
+  await act(() => vi.advanceTimersByTimeAsync(50_000));
+  expect(screen.getByRole("status")).toHaveTextContent("Still loading");
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
+test("a server that is still starting is tried again behind the loader", async () => {
+  vi.useFakeTimers();
+  let tries = 0;
+  fakeApi({ "GET /bills": () => (++tries < 4 ? { status: 503 } : { body: [row] }) });
+  open("/bills");
+  await act(() => vi.advanceTimersByTimeAsync(2000));
+  expect(screen.getByRole("status")).toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  await act(() => vi.advanceTimersByTimeAsync(6000));
+  expect(screen.getByText("Sample Hardware Mart")).toBeInTheDocument();
+});
+
+test("the message comes only after about a minute of trying", async () => {
+  vi.useFakeTimers();
+  const calls = fakeApi({ "GET /bills": { status: 503 } });
+  open("/bills");
+  await act(() => vi.advanceTimersByTimeAsync(50_000));
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  await act(() => vi.advanceTimersByTimeAsync(10_000));
+  expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong on the server");
+  expect(calls.filter((c) => c.path === "/bills")).toHaveLength(9);
+});
+
+test("without a connection the message comes at once", async () => {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+  open("/bills");
+  expect(await screen.findByRole("alert")).toHaveTextContent("Could not reach the server");
 });
 
 test("export is off until a bill is approved", async () => {

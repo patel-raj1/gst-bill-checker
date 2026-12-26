@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 
 import { api } from "../api";
 import type { Bill, Limits } from "../types";
+import { Scanning } from "./Waiting";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -90,9 +91,10 @@ export function UploadBox() {
         </p>
       </div>
       {upload.isPending && (
-        <p role="status" className="mt-4">
-          The AI is reading your bill. This can take up to a minute, so keep this page open.
-        </p>
+        <div className="mt-5 flex items-center gap-4">
+          <Scanning className="h-16 w-12 shrink-0" />
+          <p role="status">The AI is reading your bill. This can take up to a minute, so keep this page open.</p>
+        </div>
       )}
       {usedUp && (
         <p className="mt-4">

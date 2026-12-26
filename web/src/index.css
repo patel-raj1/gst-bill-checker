@@ -100,11 +100,19 @@
   stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scan-line {
+    animation: scan 1.4s ease-in-out infinite alternate;
+  }
   .pencil-ring {
     animation: draw 0.9s 0.35s ease-in-out backwards;
   }
   .pencil-note {
     animation: appear 0.3s 1.15s backwards;
+  }
+}
+@keyframes scan {
+  to {
+    transform: translateY(76px);
   }
 }
 @keyframes draw {

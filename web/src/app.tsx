@@ -7,11 +7,18 @@ import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Review } from "./pages/Review";
 
+/** No answer, or an answer from the proxy in front of a server that is still starting. Our own server's answers are final. */
+const NOT_REACHED = [0, 502, 503, 504];
+
 export function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
-      // Our own server's answers are final. Only a lost connection is worth another try by itself.
-      queries: { staleTime: 10_000, retry: (count, e) => e instanceof ApiError && e.status === 0 && count < 1 },
+      queries: {
+        staleTime: 10_000,
+        networkMode: "always", // without a connection, say so instead of waiting for one
+        retry: (count, e) => navigator.onLine && e instanceof ApiError && NOT_REACHED.includes(e.status) && count < 8,
+        retryDelay: (count) => Math.min(1000 * 2 ** count, 10_000), // 8 tries again within about a minute
+      },
     },
   });
 }
