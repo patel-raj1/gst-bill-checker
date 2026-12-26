@@ -4,7 +4,7 @@ Small businesses in India type purchase bills into their accounts by hand. One w
 
 This tool reads a purchase bill with AI, checks it with ordinary code, and lets a person correct it, approve it and download the approved bills as Excel. Each bill also has a PDF report with its problems, corrections, decision and the original bill.
 
-**Live demo:** not online yet. It will open with 14 sample bills and needs no sign-up: 10 to check yourself, and 4 already decided, with a correction, a reason and a rejected bill to look at.
+**Live demo:** [gst-bill-checker.vercel.app](https://gst-bill-checker.vercel.app). It opens with 14 sample bills and needs no sign-up: 10 to check yourself, and 4 already decided, with a correction, a reason and a rejected bill to look at. The first visit can take up to a minute, because the free server sleeps when nobody uses it.
 
 ## How it works
 
